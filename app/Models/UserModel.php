@@ -16,9 +16,15 @@ class UserModel extends Model
         'email',
         'phone',
         'address',
+        'birth_date',
         'password_hash',
         'role',
         'loyalty_points',
+        'customer_category',
+        'pipeline_stage',
+        'pipeline_notes',
+        'is_active',
+        'last_login_at',
     ];
 
     public function findByLogin(string $identity): ?array
@@ -45,5 +51,21 @@ class UserModel extends Model
     public function syncLoyaltyPoints(int $userId, int $points): bool
     {
         return (bool) $this->update($userId, ['loyalty_points' => max(0, $points)]);
+    }
+
+    public function getStaffAccounts(): array
+    {
+        return $this->whereIn('role', ['owner', 'admin', 'cs'])
+            ->orderBy("FIELD(role, 'owner', 'admin', 'cs')", '', false)
+            ->orderBy('name', 'ASC')
+            ->findAll();
+    }
+
+    public function getActiveStaffByRoles(array $roles = ['admin', 'cs']): array
+    {
+        return $this->whereIn('role', $roles)
+            ->where('is_active', 1)
+            ->orderBy('name', 'ASC')
+            ->findAll();
     }
 }

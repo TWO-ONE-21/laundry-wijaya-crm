@@ -44,8 +44,45 @@ if (! function_exists('role_home_url')) {
         return match ($role) {
             'owner'    => site_url('owner/dashboard'),
             'admin'    => site_url('admin/dashboard'),
+            'cs'       => site_url('cs/dashboard'),
             'customer' => site_url('user/katalog'),
             default    => site_url('user/katalog'),
+        };
+    }
+}
+
+if (! function_exists('role_label')) {
+    function role_label(?string $role): string
+    {
+        return match ($role) {
+            'owner'    => 'OWNER',
+            'admin'    => 'ADMIN',
+            'cs'       => 'CS / SALES',
+            'customer' => 'MEMBER',
+            default    => 'TAMU',
+        };
+    }
+}
+
+if (! function_exists('customer_category_badge')) {
+    function customer_category_badge(?string $category): array
+    {
+        return match ($category) {
+            'VIP'   => ['label' => 'VIP', 'badge' => 'warning'],
+            'Loyal' => ['label' => 'Loyal', 'badge' => 'primary'],
+            default => ['label' => 'Baru', 'badge' => 'info'],
+        };
+    }
+}
+
+if (! function_exists('pipeline_stage_meta')) {
+    function pipeline_stage_meta(?string $stage): array
+    {
+        return match ($stage) {
+            'negosiasi' => ['key' => 'negosiasi', 'label' => 'Negosiasi', 'badge' => 'warning', 'desc' => 'Sudah tanya layanan / minta penawaran'],
+            'deal'      => ['key' => 'deal', 'label' => 'Deal', 'badge' => 'info', 'desc' => 'Sudah menyetujui & melakukan order'],
+            'loyal'     => ['key' => 'loyal', 'label' => 'Loyal', 'badge' => 'success', 'desc' => 'Repeat order aktif / member tetap'],
+            default     => ['key' => 'prospek', 'label' => 'Prospek', 'badge' => 'secondary', 'desc' => 'Lead / member baru terdaftar'],
         };
     }
 }

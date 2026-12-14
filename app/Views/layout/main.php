@@ -14,10 +14,7 @@ $appCfg     = [
 ];
 ?>
 <!DOCTYPE html>
-<html lang="id"
-      x-data='laundryApp(<?= json_encode($appCfg, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) ?>)'
-      x-init="init()"
-      :class="{ 'dark': darkMode }">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -31,6 +28,13 @@ $appCfg     = [
             if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
                 document.documentElement.classList.add('dark');
             }
+            window.__lwToggleTheme = function () {
+                const isDark = !document.documentElement.classList.contains('dark');
+                document.documentElement.classList.toggle('dark', isDark);
+                localStorage.setItem('laundry_theme', isDark ? 'dark' : 'light');
+                if (window.$laundry) window.$laundry.darkMode = isDark;
+                window.dispatchEvent(new CustomEvent('laundry-theme-changed', { detail: { dark: isDark } }));
+            };
         })();
     </script>
 
@@ -78,7 +82,9 @@ $appCfg     = [
     <script src="<?= base_url('assets/js/laundry-app.js') ?>"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 </head>
-<body class="bg-ocean-50 text-slate-900 dark:bg-ocean-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200 min-h-screen flex flex-col">
+<body x-data='laundryApp(<?= json_encode($appCfg, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) ?>)'
+      x-init="init()"
+      class="bg-ocean-50 text-slate-900 dark:bg-ocean-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200 min-h-screen flex flex-col">
 
     <!-- Mobile Sidebar Backdrop -->
     <div x-show="sidebarOpen" x-cloak @click="sidebarOpen = false"
@@ -234,9 +240,104 @@ $appCfg     = [
         </div>
     </div>
 
+    <!-- Floating Live Chat Widget untuk Guest & Customer (Poin 9) -->
+    <?php if ($canUseCart): ?>
+        <div x-data="{
+                chatOpen: false,
+                msgs: [],
+                msgText: '',
+                senderName: '<?= esc(session('user_name') ?? '', 'js') ?>',
+                senderContact: '<?= esc(session('user_email') ?? '', 'js') ?>',
+                sending: false,
+                async loadChat() {
+                    try {
+                        const res = await fetch('<?= site_url('live-chat/poll') ?>', { headers: { 'X-Requested-With': 'XMLHttpRequest' } });
+                        const d = await res.json();
+                        if (d.csrf_hash) syncCsrfTokens(d.csrf_hash);
+                        if (d.ok && Array.isArray(d.messages)) this.msgs = d.messages;
+                    } catch (e) {}
+                },
+                async sendChat() {
+                    if (!this.msgText.trim() || this.sending) return;
+                    this.sending = true;
+                    try {
+                        const csrf = getCsrfPair();
+                        const body = new URLSearchParams();
+                        body.append(csrf.name, csrf.hash);
+                        body.append('message', this.msgText);
+                        body.append('sender_name', this.senderName);
+                        body.append('sender_contact', this.senderContact);
+                        const res = await fetch('<?= site_url('live-chat/kirim') ?>', {
+                            method: 'POST',
+                            headers: { 'X-Requested-With': 'XMLHttpRequest', 'Content-Type': 'application/x-www-form-urlencoded' },
+                            body: body.toString()
+                        });
+                        const d = await res.json();
+                        if (d.csrf_hash) syncCsrfTokens(d.csrf_hash);
+                        if (d.ok) {
+                            this.msgText = '';
+                            await this.loadChat();
+                        }
+                    } catch (e) {}
+                    this.sending = false;
+                }
+             }"
+             x-init="loadChat(); setInterval(() => { if (chatOpen) loadChat(); }, 7000)"
+             class="fixed bottom-5 right-5 z-40 no-print">
+
+            <button type="button" @click="chatOpen = !chatOpen; if (chatOpen) loadChat();"
+                    class="inline-flex items-center gap-2 px-4 py-3 rounded-full bg-gradient-to-r from-aqua-600 to-mint-600 hover:from-aqua-500 hover:to-mint-500 text-white text-xs font-extrabold shadow-2xl shadow-aqua-600/35 transition">
+                <i class="bi bi-chat-dots-fill text-base"></i>
+                <span class="hidden sm:inline">Live Chat CS</span>
+            </button>
+
+            <div x-show="chatOpen" x-cloak x-transition
+                 class="absolute bottom-14 right-0 w-80 sm:w-96 rounded-2xl bg-white dark:bg-ocean-900 border border-slate-200 dark:border-ocean-700 shadow-2xl overflow-hidden">
+                <div class="px-4 py-3 bg-ocean-900 text-white flex items-center justify-between">
+                    <div>
+                        <div class="text-xs font-extrabold text-aqua-300">Live Chat Laundry Wijaya</div>
+                        <div class="text-[10px] text-slate-300">Kami siap membantu kebutuhan laundry Anda</div>
+                    </div>
+                    <button type="button" @click="chatOpen = false" class="p-1 text-slate-300 hover:text-white"><i class="bi bi-x-lg"></i></button>
+                </div>
+
+                <div class="p-3 h-64 overflow-y-auto space-y-2 bg-ocean-50/70 dark:bg-ocean-950/60 text-xs">
+                    <template x-if="msgs.length === 0">
+                        <div class="text-center text-slate-400 py-10">Halo! Ada yang bisa kami bantu terkait layanan atau cucian Anda?</div>
+                    </template>
+                    <template x-for="m in msgs" :key="m.id">
+                        <div class="flex flex-col" :class="m.direction === 'inbound' ? 'items-end' : 'items-start'">
+                            <div class="max-w-[85%] rounded-2xl px-3 py-2"
+                                 :class="m.direction === 'inbound' ? 'bg-aqua-600 text-white' : 'bg-white dark:bg-ocean-800 border border-slate-200 dark:border-ocean-700 text-slate-800 dark:text-slate-100'">
+                                <div class="text-[10px] font-bold opacity-75" x-text="m.sender"></div>
+                                <div x-text="m.message"></div>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+
+                <form @submit.prevent="sendChat()" class="p-3 border-t border-slate-100 dark:border-ocean-800 space-y-2 bg-white dark:bg-ocean-900 text-xs">
+                    <?php if (! $isLoggedIn): ?>
+                        <div class="grid grid-cols-2 gap-1.5">
+                            <input type="text" x-model="senderName" placeholder="Nama Anda" class="px-2.5 py-1.5 rounded-lg bg-ocean-50 dark:bg-ocean-800 border border-slate-200 dark:border-ocean-700">
+                            <input type="text" x-model="senderContact" placeholder="WA / Email" class="px-2.5 py-1.5 rounded-lg bg-ocean-50 dark:bg-ocean-800 border border-slate-200 dark:border-ocean-700">
+                        </div>
+                    <?php endif; ?>
+                    <div class="flex gap-1.5">
+                        <input type="text" x-model="msgText" required placeholder="Ketik pesan ke CS..."
+                               class="flex-1 px-3 py-2 rounded-xl bg-ocean-50 dark:bg-ocean-800 border border-slate-200 dark:border-ocean-700">
+                        <button type="submit" :disabled="sending" class="px-3.5 py-2 rounded-xl bg-aqua-600 text-white font-extrabold">
+                            <i class="bi bi-send-fill"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    <?php endif; ?>
+
     <!-- Floating Toast Notification -->
     <div x-show="toast.show" x-cloak x-transition
-         class="fixed bottom-5 right-5 z-50 max-w-sm rounded-2xl px-4 py-3 text-sm font-bold shadow-2xl flex items-center gap-2.5 border no-print"
+         class="fixed bottom-5 left-5 z-50 max-w-sm rounded-2xl px-4 py-3 text-sm font-bold shadow-2xl flex items-center gap-2.5 border no-print"
          :class="toast.type === 'error'
             ? 'bg-rose-600 text-white border-rose-500'
             : 'bg-ocean-900 text-aqua-300 border-aqua-500/40'">

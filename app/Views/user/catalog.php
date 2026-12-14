@@ -22,9 +22,20 @@
                     Pilih layanan kiloan, express, kilat 6 jam, atau satuan. Bebas pilih parfum laundry favorit (<strong class="text-white">Reverie / Superzet</strong>) serta perawatan anti noda <strong class="text-white">Alkalite</strong>.
                 </p>
                 <div class="flex flex-wrap items-center gap-2 pt-1">
-                    <?php if ($rfm): ?>
+                    <?php if ($rfm):
+                        $custCat  = $rfm['customer_category'] ?? 'Baru';
+                        $catStyle = match ($custCat) {
+                            'VIP'   => 'bg-amber-400/20 border-amber-300/50 text-amber-200',
+                            'Loyal' => 'bg-sky-400/20 border-sky-300/50 text-sky-200',
+                            default => 'bg-emerald-400/20 border-emerald-300/50 text-emerald-200',
+                        };
+                    ?>
+                        <span class="px-3 py-1.5 rounded-xl border text-xs font-extrabold <?= $catStyle ?>">
+                            <i class="bi <?= $custCat === 'VIP' ? 'bi-crown-fill' : ($custCat === 'Loyal' ? 'bi-award-fill' : 'bi-stars') ?> mr-1"></i>
+                            Kategori <?= esc($custCat) ?>
+                        </span>
                         <span class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/15 text-xs font-bold">
-                            Status Member: <span class="text-aqua-300"><?= esc($rfm['segment_label']) ?></span>
+                            Segmen: <span class="text-aqua-300"><?= esc($rfm['segment_label']) ?></span>
                             &bull; <span class="text-mint-400"><?= (int) $rfm['points'] ?> Poin (<?= esc($rfm['tier_label']) ?>)</span>
                         </span>
                     <?php else: ?>
@@ -62,6 +73,45 @@
             <?php endif; ?>
         </div>
     </section>
+
+    <?php if ($rfm):
+        $custCat = $rfm['customer_category'] ?? 'Baru';
+    ?>
+        <!-- Personalisasi Pengalaman Pelanggan: Baru vs Loyal vs VIP (Soal B.3) -->
+        <section class="rounded-2xl p-4 sm:p-5 border shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4 <?= $custCat === 'VIP'
+            ? 'bg-gradient-to-r from-amber-50 via-yellow-50 to-orange-50 dark:from-amber-950/40 dark:via-ocean-900 dark:to-ocean-900 border-amber-300 dark:border-amber-700'
+            : ($custCat === 'Loyal'
+                ? 'bg-gradient-to-r from-sky-50 to-indigo-50 dark:from-ocean-900 dark:to-ocean-800 border-sky-200 dark:border-aqua-700'
+                : 'bg-gradient-to-r from-emerald-50 to-teal-50 dark:from-ocean-900 dark:to-ocean-800 border-emerald-200 dark:border-mint-700') ?>">
+            <div class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 <?= $custCat === 'VIP'
+                    ? 'bg-amber-500 text-white'
+                    : ($custCat === 'Loyal' ? 'bg-aqua-600 text-white' : 'bg-mint-600 text-white') ?>">
+                    <i class="bi <?= $custCat === 'VIP' ? 'bi-gem' : ($custCat === 'Loyal' ? 'bi-award-fill' : 'bi-stars') ?> text-lg"></i>
+                </div>
+                <div>
+                    <div class="text-xs font-extrabold uppercase tracking-wider <?= $custCat === 'VIP' ? 'text-amber-700 dark:text-amber-300' : ($custCat === 'Loyal' ? 'text-aqua-700 dark:text-aqua-300' : 'text-mint-700 dark:text-mint-400') ?>">
+                        <?= $custCat === 'VIP'
+                            ? 'Hak Istimewa Member VIP (Prioritas Utama)'
+                            : ($custCat === 'Loyal' ? 'Apresiasi Member Loyal Laundry Wijaya' : 'Selamat Datang Member Baru') ?>
+                    </div>
+                    <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
+                        <?php if ($custCat === 'VIP'): ?>
+                            Anda menikmati <strong>prioritas antrean mesin 1-pelanggan</strong>, bebas pilih parfum premium tanpa tambahan biaya, serta voucher eksklusif <strong>CHAMP20 (Diskon 20%)</strong>.
+                        <?php elseif ($custCat === 'Loyal'): ?>
+                            Terima kasih telah mencuci rutin bersama kami! Manfaatkan voucher pelanggan setia <strong>LOYAL10</strong> dan kumpulkan poin menuju level VIP.
+                        <?php else: ?>
+                            Nikmati potongan perkenalan order pertama dengan kode <strong>NONMEMBER3K</strong> atau <strong>WIJAYAUMUM</strong> saat checkout!
+                        <?php endif; ?>
+                    </p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+                <a href="<?= site_url('user/promo') ?>" class="px-3.5 py-2 rounded-xl bg-ocean-900 dark:bg-aqua-500 text-white dark:text-ocean-950 text-xs font-extrabold">Lihat Voucher Saya</a>
+                <a href="<?= site_url('user/komplain') ?>" class="px-3.5 py-2 rounded-xl bg-white dark:bg-ocean-800 border border-slate-200 dark:border-ocean-700 text-xs font-bold">Butuh Bantuan?</a>
+            </div>
+        </section>
+    <?php endif; ?>
 
     <!-- Filter & Search -->
     <section class="rounded-2xl bg-white dark:bg-ocean-900 border border-slate-200/80 dark:border-ocean-700 p-4 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3">

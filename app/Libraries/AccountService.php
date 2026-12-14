@@ -19,23 +19,25 @@ class AccountService
         bool $notifyStaffOnCreate = false
     ): array {
         $data = [
-            'username' => trim((string) $request->getPost('username')),
-            'email'    => trim((string) $request->getPost('email')),
-            'name'     => trim((string) $request->getPost('name')),
-            'phone'    => trim((string) $request->getPost('phone')),
-            'address'  => trim((string) $request->getPost('address')),
-            'password' => (string) $request->getPost('password'),
+            'username'   => trim((string) $request->getPost('username')),
+            'email'      => trim((string) $request->getPost('email')),
+            'name'       => trim((string) $request->getPost('name')),
+            'phone'      => trim((string) $request->getPost('phone')),
+            'address'    => trim((string) $request->getPost('address')),
+            'birth_date' => trim((string) $request->getPost('birth_date')),
+            'password'   => (string) $request->getPost('password'),
         ];
 
         $uniqueUser  = $userId ? "is_unique[users.username,id,{$userId}]" : 'is_unique[users.username]';
         $uniqueEmail = $userId ? "is_unique[users.email,id,{$userId}]" : 'is_unique[users.email]';
 
         $rules = [
-            'username' => "required|min_length[3]|max_length[50]|alpha_numeric_punct|{$uniqueUser}",
-            'email'    => "required|valid_email|max_length[150]|{$uniqueEmail}",
-            'name'     => 'required|min_length[3]|max_length[120]',
-            'phone'    => $requirePhone ? 'required|min_length[8]|max_length[25]' : 'permit_empty|min_length[8]|max_length[25]',
-            'address'  => $requireAddress ? 'required|min_length[5]' : 'permit_empty',
+            'username'   => "required|min_length[3]|max_length[50]|alpha_numeric_punct|{$uniqueUser}",
+            'email'      => "required|valid_email|max_length[150]|{$uniqueEmail}",
+            'name'       => 'required|min_length[3]|max_length[120]',
+            'phone'      => $requirePhone ? 'required|min_length[8]|max_length[25]' : 'permit_empty|min_length[8]|max_length[25]',
+            'address'    => $requireAddress ? 'required|min_length[5]' : 'permit_empty',
+            'birth_date' => 'permit_empty|valid_date[Y-m-d]',
         ];
 
         if ($userId === null && $requirePasswordOnCreate) {
@@ -64,20 +66,29 @@ class AccountService
             'phone'    => $data['phone'],
             'address'  => $data['address'],
         ];
+        if ($data['birth_date'] !== '') {
+            $payload['birth_date'] = $data['birth_date'];
+        }
 
         if ($userId === null) {
-            $rawPwd                   = $requirePasswordOnCreate ? $data['password'] : ($data['password'] !== '' ? $data['password'] : $defaultCreatePassword);
-            $payload['password_hash'] = password_hash($rawPwd, PASSWORD_DEFAULT);
-            $payload['role']          = $defaultRole;
+            $rawPwd                    = $requirePasswordOnCreate ? $data['password'] : ($data['password'] !== '' ? $data['password'] : $defaultCreatePassword);
+            $payload['password_hash']  = password_hash($rawPwd, PASSWORD_DEFAULT);
+            $payload['role']           = $defaultRole;
             $payload['loyalty_points'] = 0;
-            $newId                    = (int) $model->insert($payload);
-            $payload['id']            = $newId;
+            $payload['is_active']      = 1;
+            if ($defaultRole === 'customer') {
+                $payload['customer_category'] = 'Baru';
+                $payload['pipeline_stage']    = 'prospek';
+            }
+            $newId         = (int) $model->insert($payload);
+            $payload['id'] = $newId;
 
             if ($notifyStaffOnCreate && $defaultRole === 'customer') {
                 $notif = new NotificationModel();
                 $title = 'Member Baru Mendaftar';
                 $msg   = $payload['name'] . ' (@' . $payload['username'] . ') baru saja mendaftar sebagai member Laundry Wijaya.';
                 $notif->pushForRole('admin', $title, $msg, 'admin/pelanggan/' . $newId, 'info');
+                $notif->pushForRole('cs', $title, $msg, 'cs/pelanggan/' . $newId, 'info');
                 $notif->pushForRole('owner', $title, $msg, 'owner/pelanggan/' . $newId, 'info');
             }
 

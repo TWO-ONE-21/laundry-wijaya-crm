@@ -167,7 +167,7 @@ class RfmAnalyticsModel
         $today  = date('Y-m-d');
 
         $rows = $this->db->table('users u')
-            ->select("u.id, u.username, u.name, u.email, u.phone, u.address, u.loyalty_points, u.created_at,
+            ->select("u.id, u.username, u.name, u.email, u.phone, u.address, u.birth_date, u.loyalty_points, u.customer_category, u.pipeline_stage, u.pipeline_notes, u.is_active, u.created_at,
                 COUNT(o.id) AS frequency,
                 COALESCE(SUM(o.total_amount), 0) AS monetary,
                 MAX(o.created_at) AS last_order_at,
@@ -207,13 +207,18 @@ class RfmAnalyticsModel
             $tier   = self::tierMeta($points);
 
             $result[] = [
-                'id'            => (int) $row['id'],
-                'username'      => $row['username'],
-                'name'          => $row['name'],
-                'email'         => $row['email'],
-                'phone'         => $row['phone'],
-                'address'       => $row['address'],
-                'created_at'    => $row['created_at'],
+                'id'                => (int) $row['id'],
+                'username'          => $row['username'],
+                'name'              => $row['name'],
+                'email'             => $row['email'],
+                'phone'             => $row['phone'],
+                'address'           => $row['address'],
+                'birth_date'        => $row['birth_date'] ?? null,
+                'customer_category' => $row['customer_category'] ?: 'Baru',
+                'pipeline_stage'    => $row['pipeline_stage'] ?: 'prospek',
+                'pipeline_notes'    => $row['pipeline_notes'] ?? '',
+                'is_active'         => (int) ($row['is_active'] ?? 1),
+                'created_at'        => $row['created_at'],
                 'recency_days'  => $recencyDays,
                 'frequency'     => $freq,
                 'monetary'      => $monetary,
@@ -266,6 +271,24 @@ class RfmAnalyticsModel
             'tier_badge'    => $tier['badge'],
             'tier_icon'     => $tier['icon'],
         ];
+    }
+
+    public static function deriveCategoryAndPipeline(int $freq, int $monetary, int $totalScore): array
+    {
+        if ($totalScore >= 13 || $monetary >= 250000) {
+            return ['customer_category' => 'VIP', 'pipeline_stage' => 'loyal'];
+        }
+        if ($freq >= 3 || $totalScore >= 10) {
+            return ['customer_category' => 'Loyal', 'pipeline_stage' => 'loyal'];
+        }
+        if ($freq >= 1) {
+            return [
+                'customer_category' => $freq >= 2 ? 'Loyal' : 'Baru',
+                'pipeline_stage'    => 'deal',
+            ];
+        }
+
+        return ['customer_category' => 'Baru', 'pipeline_stage' => 'prospek'];
     }
 
     public function getLeaderboard(int $limit = 10): array
@@ -406,6 +429,71 @@ class RfmAnalyticsModel
             'segment_counts' => $segmentCounts,
             'period_options' => array_reverse($periodOptions, true),
             'recent_orders'  => array_slice((new OrderModel())->getOrdersWithDetails(), 0, 6),
+        ];
+    }
+
+    /**
+     * 4 Indikator Utama Analisis Pelanggan (Poin 5 & Kasus B.1):
+     * 1. Pelanggan baru bulan ini
+     * 2. Pelanggan paling aktif
+     * 3. Layanan/produk paling laku
+     * 4. Pelanggan sudah lama tidak belanja (>= N hari)
+     */
+    public function getExecutiveIndicators(int $inactiveDays = 30): array
+    {
+        $customers  = $this->getCustomerRfmList();
+        $monthStart = date('Y-m-01 00:00:00');
+        $todayMd    = date('m-d');
+
+        $newThisMonth  = [];
+        $inactive      = [];
+        $birthdayToday = [];
+
+        foreach ($customers as $c) {
+            if (($c['created_at'] ?? '') >= $monthStart) {
+                $newThisMonth[] = $c;
+            }
+            $joinedDays = (int) floor((time() - strtotime($c['created_at'])) / 86400);
+            $isIdle     = ($c['recency_days'] !== null && (int) $c['recency_days'] >= $inactiveDays)
+                || ($c['recency_days'] === null && $joinedDays >= $inactiveDays);
+            if ($isIdle) {
+                $inactive[] = $c;
+            }
+            if (! empty($c['birth_date']) && date('m-d', strtotime($c['birth_date'])) === $todayMd) {
+                $birthdayToday[] = $c;
+            }
+        }
+
+        $mostActive = array_values(array_filter($customers, static fn ($c) => (int) $c['frequency'] > 0));
+        usort($mostActive, static fn ($a, $b) => $b['frequency'] <=> $a['frequency'] ?: $b['monetary'] <=> $a['monetary']);
+
+        usort($inactive, static fn ($a, $b) => ($b['recency_days'] ?? 9999) <=> ($a['recency_days'] ?? 9999));
+
+        $topServices = $this->db->table('order_items oi')
+            ->select('s.id, s.name, s.category, s.unit_label, COUNT(DISTINCT oi.order_id) AS order_count, SUM(oi.quantity) AS total_qty, SUM(oi.item_subtotal) AS total_revenue')
+            ->join('services s', 's.id = oi.service_id', 'inner')
+            ->join('orders o', 'o.id = oi.order_id', 'inner')
+            ->where('o.status !=', 'cancelled')
+            ->groupBy('s.id')
+            ->orderBy('order_count', 'DESC')
+            ->orderBy('total_revenue', 'DESC')
+            ->limit(5)
+            ->get()
+            ->getResultArray();
+
+        $unpaidCount = (int) $this->db->table('orders')
+            ->where('payment_status', 'unpaid')
+            ->where('status !=', 'cancelled')
+            ->countAllResults();
+
+        return [
+            'new_customers_month'   => $newThisMonth,
+            'most_active_customers' => array_slice($mostActive, 0, 5),
+            'top_services'          => $topServices,
+            'inactive_customers'    => $inactive,
+            'birthday_today'        => $birthdayToday,
+            'unpaid_orders_count'   => $unpaidCount,
+            'inactive_days'         => $inactiveDays,
         ];
     }
 }

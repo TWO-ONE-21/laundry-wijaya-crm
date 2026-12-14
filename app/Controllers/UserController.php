@@ -3,6 +3,10 @@
 namespace App\Controllers;
 
 use App\Libraries\AccountService;
+use App\Libraries\ComplaintService;
+use App\Libraries\CustomerCrmService;
+use App\Models\ComplaintModel;
+use App\Models\ComplaintReplyModel;
 use App\Models\CustomerCartModel;
 use App\Models\NotificationModel;
 use App\Models\OrderItemModel;
@@ -362,6 +366,7 @@ class UserController extends BaseController
         session()->remove('cart');
         if ($userId > 0) {
             (new CustomerCartModel())->clearUserCart($userId);
+            (new CustomerCrmService())->syncAfterOrderEvent($userId, false);
         }
 
         $notif      = new NotificationModel();
@@ -602,9 +607,8 @@ class UserController extends BaseController
 
         $orderModel->update($id, $updateData);
 
-        // Sinkronisasi poin loyalitas PBL (1 poin / Rp 10.000 total belanja selesai)
-        $rfm = (new RfmAnalyticsModel())->getCustomerRfmByUserId($userId);
-        (new UserModel())->syncLoyaltyPoints($userId, (int) $rfm['points']);
+        // Sinkronisasi poin loyalitas PBL & kategori/pipeline E-CRM
+        (new CustomerCrmService())->syncAfterOrderEvent($userId, true);
 
         $notif = new NotificationModel();
         $msg   = ($order['customer_name'] ?? 'Pelanggan') . ' mengonfirmasi pesanan ' . $order['invoice_code'] . ' telah diterima.';
@@ -708,5 +712,92 @@ class UserController extends BaseController
             'order' => $order,
             'store' => store_profile_cached(),
         ]);
+    }
+
+    public function complaints()
+    {
+        $userId         = (int) session('user_id');
+        $store          = store_profile_cached();
+        $complaintModel = new ComplaintModel();
+
+        return view('user/complaints', [
+            'title'      => 'Pusat Komplain & Bantuan - ' . $store['store_name'],
+            'pageTitle'  => 'Pusat Komplain & Pengaduan Pelanggan',
+            'complaints' => $complaintModel->getList(['user_id' => $userId], 50),
+            'counts'     => $complaintModel->countByStatus($userId),
+            'orders'     => (new OrderModel())->getCustomerOrders($userId),
+            'categories' => ComplaintModel::CATEGORIES,
+            'statusMeta' => ComplaintModel::STATUS_META,
+            'priorities' => ComplaintModel::PRIORITIES,
+        ]);
+    }
+
+    public function submitComplaint()
+    {
+        $userId  = (int) session('user_id');
+        $svc     = new ComplaintService();
+        $attRes  = $svc->handleAttachmentUpload($this->request);
+        if (! $attRes['ok']) {
+            return redirect()->back()->withInput()->with('error', $attRes['error']);
+        }
+
+        $res = $svc->createTicket([
+            'user_id'     => $userId,
+            'order_id'    => $this->request->getPost('order_id'),
+            'channel'     => 'web',
+            'category'    => $this->request->getPost('category'),
+            'subject'     => $this->request->getPost('subject'),
+            'description' => $this->request->getPost('description'),
+            'priority'    => $this->request->getPost('priority') ?: 'normal',
+        ], $attRes['path']);
+
+        if (! $res['ok']) {
+            return redirect()->back()->withInput()->with('error', $res['message']);
+        }
+
+        return redirect()->to(site_url('user/komplain/' . $res['complaint_id']))
+            ->with('success', $res['message']);
+    }
+
+    public function complaintDetail(int $id)
+    {
+        $userId = (int) session('user_id');
+        $ticket = (new ComplaintModel())->getDetail($id);
+        if (! $ticket || (int) $ticket['user_id'] !== $userId) {
+            return redirect()->to(site_url('user/komplain'))->with('error', 'Tiket komplain tidak ditemukan.');
+        }
+
+        return view('shared/complaint_detail', [
+            'title'      => 'Tiket ' . $ticket['ticket_code'] . ' - Laundry Wijaya',
+            'pageTitle'  => 'Detail Tiket Komplain ' . $ticket['ticket_code'],
+            'baseRoute'  => 'user',
+            'ticket'     => $ticket,
+            'replies'    => (new ComplaintReplyModel())->getByComplaint($id),
+            'statusMeta' => ComplaintModel::STATUS_META,
+            'priorities' => ComplaintModel::PRIORITIES,
+            'channels'   => ComplaintModel::CHANNELS,
+            'staffList'  => [],
+            'peerTickets'=> [],
+        ]);
+    }
+
+    public function replyComplaint(int $id)
+    {
+        $userId = (int) session('user_id');
+        $ticket = (new ComplaintModel())->find($id);
+        if (! $ticket || (int) $ticket['user_id'] !== $userId) {
+            return redirect()->to(site_url('user/komplain'))->with('error', 'Tiket komplain tidak ditemukan.');
+        }
+
+        $res = (new ComplaintService())->addReply(
+            $id,
+            $userId,
+            'customer',
+            (string) $this->request->getPost('message'),
+            'web'
+        );
+
+        return redirect()->to(site_url('user/komplain/' . $id))
+            ->with($res['ok'] ? 'success' : 'error', $res['message']);
     }
 }

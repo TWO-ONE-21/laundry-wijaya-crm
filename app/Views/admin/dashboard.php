@@ -106,6 +106,9 @@
         </article>
     </section>
 
+    <!-- 4 Indikator Analisis Pelanggan E-CRM (Poin 5) -->
+    <?= view('shared/executive_indicators_card', ['baseRoute' => 'admin', 'indicators' => $indicators]) ?>
+
     <!-- Pesanan Terbaru -->
     <section class="rounded-2xl bg-white dark:bg-ocean-900 border border-slate-200/80 dark:border-ocean-700 shadow-sm overflow-hidden">
         <div class="p-5 border-b border-slate-100 dark:border-ocean-800 flex items-center justify-between gap-2">

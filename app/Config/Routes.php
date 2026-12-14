@@ -11,6 +11,10 @@ $routes->get('register', 'AuthController::register');
 $routes->post('register', 'AuthController::attemptRegister');
 $routes->get('logout', 'AuthController::logout');
 $routes->get('dokumentasi', 'UserController::documentation');
+$routes->get('kontak', 'OmnichannelController::contact');
+$routes->post('kontak/kirim', 'OmnichannelController::submitContact');
+$routes->get('live-chat/poll', 'OmnichannelController::liveChatPoll');
+$routes->post('live-chat/kirim', 'OmnichannelController::liveChatSend');
 $routes->get('akun', 'AuthController::account', ['filter' => 'auth']);
 $routes->get('akun/simpan', static fn () => redirect()->to(site_url('akun')));
 $routes->post('akun/simpan', 'AuthController::saveAccount', ['filter' => 'auth']);
@@ -50,6 +54,11 @@ $routes->group('user', ['filter' => ['auth', 'role:customer']], static function 
 
     $routes->get('profil', 'UserController::profile');
     $routes->post('profil/simpan', 'UserController::saveProfile');
+
+    $routes->get('komplain', 'UserController::complaints');
+    $routes->post('komplain/buat', 'UserController::submitComplaint');
+    $routes->get('komplain/(:num)', 'UserController::complaintDetail/$1');
+    $routes->post('komplain/balas/(:num)', 'UserController::replyComplaint/$1');
 });
 
 // Panel Admin Operasional & Kasir POS
@@ -74,6 +83,14 @@ $routes->group('admin', ['filter' => ['auth', 'role:admin']], static function ($
     $routes->get('pelanggan/(:num)', 'AdminController::customerDetail/$1');
     $routes->post('pelanggan/tambah', 'AdminController::addCustomer');
     $routes->post('pelanggan/update/(:num)', 'AdminController::updateCustomer/$1');
+    $routes->post('pelanggan/hapus/(:num)', 'AdminController::deleteCustomer/$1');
+
+    $routes->get('interaksi', 'AdminController::interactions');
+    $routes->post('interaksi/tambah', 'AdminController::addInteraction');
+    $routes->post('interaksi/status/(:num)', 'AdminController::updateInteractionStatus/$1');
+
+    $routes->get('pipeline', 'AdminController::pipeline');
+    $routes->post('pipeline/pindah/(:num)', 'AdminController::movePipeline/$1');
 
     $routes->get('keranjang', 'AdminController::carts');
     $routes->get('keranjang/data', 'AdminController::cartsData');
@@ -86,6 +103,46 @@ $routes->group('admin', ['filter' => ['auth', 'role:admin']], static function ($
 
     $routes->get('ulasan', 'AdminController::reviews');
     $routes->post('ulasan/balas/(:num)', 'AdminController::replyReview/$1');
+    $routes->get('komplain', 'AdminController::complaints');
+    $routes->post('komplain/tambah', 'AdminController::addComplaint');
+    $routes->get('komplain/(:num)', 'AdminController::complaintDetail/$1');
+    $routes->post('komplain/balas/(:num)', 'AdminController::replyComplaint/$1');
+    $routes->post('komplain/status/(:num)', 'AdminController::updateComplaintStatus/$1');
+    $routes->post('komplain/gabung/(:num)', 'AdminController::mergeComplaint/$1');
+    $routes->get('inbox', 'AdminController::inbox');
+    $routes->post('inbox/simpan', 'AdminController::saveInbox');
+    $routes->post('inbox/komplain/(:num)', 'AdminController::convertInboxToComplaint/$1');
+    $routes->get('otomatisasi', 'AdminController::automation');
+    $routes->post('otomatisasi/simpan', 'AdminController::saveAutomationConfig');
+    $routes->post('otomatisasi/jalankan', 'AdminController::runAutomation');
+    $routes->post('otomatisasi/test-email', 'AdminController::testAutomationEmail');
+    $routes->post('otomatisasi/winback/(:num)', 'AdminController::quickWinBack/$1');
+    $routes->get('log-aktivitas', 'AdminController::activityLogs');
+});
+
+// Panel CS / Sales (Multi-User E-CRM)
+$routes->group('cs', ['filter' => ['auth', 'role:cs']], static function ($routes) {
+    $routes->get('dashboard', 'CsController::dashboard');
+    $routes->get('pelanggan', 'CsController::customers');
+    $routes->get('pelanggan/(:num)', 'CsController::customerDetail/$1');
+    $routes->post('pelanggan/tambah', 'CsController::addCustomer');
+    $routes->post('pelanggan/update/(:num)', 'CsController::updateCustomer/$1');
+    $routes->post('pelanggan/hapus/(:num)', 'CsController::deleteCustomer/$1');
+    $routes->get('interaksi', 'CsController::interactions');
+    $routes->post('interaksi/tambah', 'CsController::addInteraction');
+    $routes->post('interaksi/status/(:num)', 'CsController::updateInteractionStatus/$1');
+    $routes->get('pipeline', 'CsController::pipeline');
+    $routes->post('pipeline/pindah/(:num)', 'CsController::movePipeline/$1');
+    $routes->get('komplain', 'CsController::complaints');
+    $routes->post('komplain/tambah', 'CsController::addComplaint');
+    $routes->get('komplain/(:num)', 'CsController::complaintDetail/$1');
+    $routes->post('komplain/balas/(:num)', 'CsController::replyComplaint/$1');
+    $routes->post('komplain/status/(:num)', 'CsController::updateComplaintStatus/$1');
+    $routes->post('komplain/gabung/(:num)', 'CsController::mergeComplaint/$1');
+    $routes->get('inbox', 'CsController::inbox');
+    $routes->post('inbox/simpan', 'CsController::saveInbox');
+    $routes->post('inbox/komplain/(:num)', 'CsController::convertInboxToComplaint/$1');
+    $routes->get('log-aktivitas', 'CsController::activityLogs');
 });
 
 // Panel Analitik Owner, Laporan & Backup DB
@@ -94,6 +151,14 @@ $routes->group('owner', ['filter' => ['auth', 'role:owner']], static function ($
     $routes->get('rfm', 'OwnerController::rfm');
     $routes->get('pelanggan', 'OwnerController::customers');
     $routes->get('pelanggan/(:num)', 'OwnerController::customerDetail/$1');
+    $routes->post('pelanggan/tambah', 'OwnerController::addCustomer');
+    $routes->post('pelanggan/update/(:num)', 'OwnerController::updateCustomer/$1');
+    $routes->post('pelanggan/hapus/(:num)', 'OwnerController::deleteCustomer/$1');
+    $routes->get('interaksi', 'OwnerController::interactions');
+    $routes->post('interaksi/tambah', 'OwnerController::addInteraction');
+    $routes->post('interaksi/status/(:num)', 'OwnerController::updateInteractionStatus/$1');
+    $routes->get('pipeline', 'OwnerController::pipeline');
+    $routes->post('pipeline/pindah/(:num)', 'OwnerController::movePipeline/$1');
     $routes->get('keranjang', 'OwnerController::carts');
     $routes->get('keranjang/data', 'OwnerController::cartsData');
 
@@ -115,12 +180,32 @@ $routes->group('owner', ['filter' => ['auth', 'role:owner']], static function ($
 
     $routes->get('ulasan', 'OwnerController::reviews');
     $routes->post('ulasan/balas/(:num)', 'OwnerController::replyReview/$1');
+    $routes->get('komplain', 'OwnerController::complaints');
+    $routes->post('komplain/tambah', 'OwnerController::addComplaint');
+    $routes->get('komplain/(:num)', 'OwnerController::complaintDetail/$1');
+    $routes->post('komplain/balas/(:num)', 'OwnerController::replyComplaint/$1');
+    $routes->post('komplain/status/(:num)', 'OwnerController::updateComplaintStatus/$1');
+    $routes->post('komplain/gabung/(:num)', 'OwnerController::mergeComplaint/$1');
+    $routes->get('inbox', 'OwnerController::inbox');
+    $routes->post('inbox/simpan', 'OwnerController::saveInbox');
+    $routes->post('inbox/komplain/(:num)', 'OwnerController::convertInboxToComplaint/$1');
+    $routes->get('otomatisasi', 'OwnerController::automation');
+    $routes->post('otomatisasi/simpan', 'OwnerController::saveAutomationConfig');
+    $routes->post('otomatisasi/jalankan', 'OwnerController::runAutomation');
+    $routes->post('otomatisasi/test-email', 'OwnerController::testAutomationEmail');
+    $routes->post('otomatisasi/winback/(:num)', 'OwnerController::quickWinBack/$1');
 
     $routes->get('profil', 'OwnerController::storeProfile');
     $routes->post('profil/simpan', 'OwnerController::saveStoreProfile');
     $routes->post('target/simpan', 'OwnerController::saveTarget');
     $routes->post('rfm-config/simpan', 'OwnerController::saveRfmConfig');
     $routes->get('backup-db', 'OwnerController::backupDb');
+
+    $routes->get('staff', 'OwnerController::staff');
+    $routes->post('staff/simpan', 'OwnerController::saveStaff');
+    $routes->post('staff/update/(:num)', 'OwnerController::updateStaff/$1');
+    $routes->post('staff/toggle/(:num)', 'OwnerController::toggleStaffStatus/$1');
+    $routes->get('log-aktivitas', 'OwnerController::activityLogs');
 
     $routes->get('laporan', 'ReportController::index');
     $routes->get('laporan/cetak', 'ReportController::printSales');

@@ -77,7 +77,7 @@ class NotificationModel extends Model
 
     private function applyRecipientFilter($builder, int $userId, string $role)
     {
-        if (in_array($role, ['admin', 'owner'], true)) {
+        if (in_array($role, ['admin', 'owner', 'cs'], true)) {
             $builder->where('recipient_role', $role)
                 ->groupStart()
                     ->where('user_id', null)

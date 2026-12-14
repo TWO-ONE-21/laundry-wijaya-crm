@@ -18,10 +18,13 @@ class StoreProfileModel extends Model
         'operating_hours',
         'contact_whatsapp',
         'contact_whatsapp_2',
+        'contact_email',
+        'contact_instagram',
         'bank_accounts_json',
         'qris_image_path',
         'qris_nmid',
         'rfm_config_json',
+        'automation_config_json',
         'history_text',
         'vision_text',
         'mission_text',
@@ -63,6 +66,8 @@ class StoreProfileModel extends Model
             'operating_hours'    => 'Setiap Hari, 08.00 – 21.00 WIB',
             'contact_whatsapp'   => '0831-5925-3106',
             'contact_whatsapp_2' => '0852-7000-3150',
+            'contact_email'      => 'owner@laundrywijaya.com',
+            'contact_instagram'  => '@laundrywijaya.asahan',
             'bank_accounts_json' => json_encode(self::defaultBankAccounts()),
             'qris_image_path'    => 'assets/images/qris-laundry-wijaya.svg',
             'qris_nmid'          => 'ID1026003152026',
@@ -91,5 +96,32 @@ class StoreProfileModel extends Model
             return self::defaultBankAccounts();
         }
         return $decoded;
+    }
+
+    public static function defaultAutomationConfig(): array
+    {
+        return [
+            'enabled'        => true,
+            'smtp_enabled'   => false,
+            'smtp_host'      => 'smtp.gmail.com',
+            'smtp_port'      => 587,
+            'smtp_crypto'    => 'tls',
+            'smtp_user'      => '',
+            'smtp_pass'      => '',
+            'from_name'      => 'Laundry Wijaya',
+            'from_email'     => 'owner@laundrywijaya.com',
+            'inactive_days'  => 30,
+            'last_daily_run' => '',
+        ];
+    }
+
+    public function getAutomationConfig(): array
+    {
+        $profile = $this->getProfile();
+        $decoded = json_decode((string) ($profile['automation_config_json'] ?? ''), true);
+        if (! is_array($decoded)) {
+            return self::defaultAutomationConfig();
+        }
+        return array_merge(self::defaultAutomationConfig(), $decoded);
     }
 }

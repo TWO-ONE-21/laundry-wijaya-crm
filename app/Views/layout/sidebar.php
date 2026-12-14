@@ -22,7 +22,7 @@ $linkClass = static function (string $prefix) use ($uri): string {
             </span>
             <div class="min-w-0">
                 <div class="font-extrabold text-sm truncate tracking-tight"><?= esc($store['store_name']) ?></div>
-                <div class="text-[11px] font-semibold text-aqua-600 dark:text-aqua-400 truncate"><?= in_array($role, ['owner', 'admin'], true) ? 'Manajemen Outlet' : '1 Mesin 1 Pelanggan' ?></div>
+                <div class="text-[11px] font-semibold text-aqua-600 dark:text-aqua-400 truncate"><?= in_array($role, ['owner', 'admin', 'cs'], true) ? 'Manajemen Outlet' : '1 Mesin 1 Pelanggan' ?></div>
             </div>
         </a>
         <button type="button" @click="sidebarOpen = false" class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-ocean-800">
@@ -37,13 +37,20 @@ $linkClass = static function (string $prefix) use ($uri): string {
             <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl transition <?= $linkClass('owner/dashboard') ?>" href="<?= site_url('owner/dashboard') ?>"><i class="bi bi-grid-1x2-fill"></i><span>Dashboard Utama</span></a>
             <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl transition <?= $linkClass('owner/rfm') ?>" href="<?= site_url('owner/rfm') ?>"><i class="bi bi-pie-chart-fill"></i><span>Analisis Pelanggan (RFM)</span></a>
             <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl transition <?= $linkClass('owner/pelanggan') ?>" href="<?= site_url('owner/pelanggan') ?>"><i class="bi bi-people-fill"></i><span>Data Pelanggan</span></a>
+            <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl transition <?= $linkClass('owner/interaksi') ?>" href="<?= site_url('owner/interaksi') ?>"><i class="bi bi-chat-left-text-fill"></i><span>Jejak Interaksi</span></a>
+            <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl transition <?= $linkClass('owner/pipeline') ?>" href="<?= site_url('owner/pipeline') ?>"><i class="bi bi-kanban-fill"></i><span>Sales Pipeline</span></a>
             <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl transition <?= $linkClass('owner/keranjang') ?>" href="<?= site_url('owner/keranjang') ?>"><i class="bi bi-cart-check-fill"></i><span>Keranjang Pelanggan</span></a>
             <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl transition <?= $linkClass('owner/transaksi') ?>" href="<?= site_url('owner/transaksi') ?>"><i class="bi bi-receipt-cutoff"></i><span>Transaksi &amp; Cucian</span></a>
             <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl transition <?= $linkClass('owner/layanan') ?>" href="<?= site_url('owner/layanan') ?>"><i class="bi bi-basket2-fill"></i><span>Layanan &amp; Tarif</span></a>
             <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl transition <?= $linkClass('owner/promo') ?>" href="<?= site_url('owner/promo') ?>"><i class="bi bi-ticket-perforated-fill"></i><span>Promo &amp; Voucher</span></a>
+            <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl transition <?= $linkClass('owner/komplain') ?>" href="<?= site_url('owner/komplain') ?>"><i class="bi bi-life-preserver"></i><span>Tiket Komplain</span></a>
+            <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl transition <?= $linkClass('owner/inbox') ?>" href="<?= site_url('owner/inbox') ?>"><i class="bi bi-inbox-fill"></i><span>Omnichannel Inbox</span></a>
+            <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl transition <?= $linkClass('owner/otomatisasi') ?>" href="<?= site_url('owner/otomatisasi') ?>"><i class="bi bi-robot"></i><span>Otomatisasi Email</span></a>
             <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl transition <?= $linkClass('owner/ulasan') ?>" href="<?= site_url('owner/ulasan') ?>"><i class="bi bi-star-fill"></i><span>Rating &amp; Ulasan</span></a>
 
-            <div class="px-3 pt-4 pb-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Pengaturan &amp; Laporan</div>
+            <div class="px-3 pt-4 pb-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Pengaturan, Keamanan &amp; Laporan</div>
+            <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl transition <?= $linkClass('owner/staff') ?>" href="<?= site_url('owner/staff') ?>"><i class="bi bi-shield-lock-fill"></i><span>Kelola Staff (Admin / CS)</span></a>
+            <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl transition <?= $linkClass('owner/log-aktivitas') ?>" href="<?= site_url('owner/log-aktivitas') ?>"><i class="bi bi-activity"></i><span>Log Aktivitas</span></a>
             <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl transition <?= $linkClass('owner/profil') ?>" href="<?= site_url('owner/profil') ?>"><i class="bi bi-sliders"></i><span>Profil Usaha &amp; Data</span></a>
             <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl transition <?= $linkClass('owner/laporan') ?>" href="<?= site_url('owner/laporan') ?>"><i class="bi bi-printer-fill"></i><span>Laporan Penjualan</span></a>
             <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl transition <?= $linkClass('dokumentasi') ?>" href="<?= site_url('dokumentasi') ?>"><i class="bi bi-images"></i><span>Dokumentasi UMKM</span></a>
@@ -55,9 +62,26 @@ $linkClass = static function (string $prefix) use ($uri): string {
             <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl transition <?= $linkClass('admin/transaksi') ?>" href="<?= site_url('admin/transaksi') ?>"><i class="bi bi-clipboard-check-fill"></i><span>Pesanan &amp; Proses Cucian</span></a>
             <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl transition <?= $linkClass('admin/layanan') ?>" href="<?= site_url('admin/layanan') ?>"><i class="bi bi-basket2-fill"></i><span>Layanan &amp; Tarif</span></a>
             <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl transition <?= $linkClass('admin/pelanggan') ?>" href="<?= site_url('admin/pelanggan') ?>"><i class="bi bi-people-fill"></i><span>Data Pelanggan</span></a>
+            <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl transition <?= $linkClass('admin/interaksi') ?>" href="<?= site_url('admin/interaksi') ?>"><i class="bi bi-chat-left-text-fill"></i><span>Jejak Interaksi</span></a>
+            <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl transition <?= $linkClass('admin/pipeline') ?>" href="<?= site_url('admin/pipeline') ?>"><i class="bi bi-kanban-fill"></i><span>Sales Pipeline</span></a>
             <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl transition <?= $linkClass('admin/keranjang') ?>" href="<?= site_url('admin/keranjang') ?>"><i class="bi bi-cart-check-fill"></i><span>Keranjang Pelanggan</span></a>
             <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl transition <?= $linkClass('admin/promo') ?>" href="<?= site_url('admin/promo') ?>"><i class="bi bi-ticket-perforated-fill"></i><span>Promo &amp; Voucher</span></a>
+            <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl transition <?= $linkClass('admin/komplain') ?>" href="<?= site_url('admin/komplain') ?>"><i class="bi bi-life-preserver"></i><span>Tiket Komplain</span></a>
+            <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl transition <?= $linkClass('admin/inbox') ?>" href="<?= site_url('admin/inbox') ?>"><i class="bi bi-inbox-fill"></i><span>Omnichannel Inbox</span></a>
+            <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl transition <?= $linkClass('admin/otomatisasi') ?>" href="<?= site_url('admin/otomatisasi') ?>"><i class="bi bi-robot"></i><span>Otomatisasi Email</span></a>
             <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl transition <?= $linkClass('admin/ulasan') ?>" href="<?= site_url('admin/ulasan') ?>"><i class="bi bi-star-fill"></i><span>Rating &amp; Ulasan</span></a>
+            <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl transition <?= $linkClass('admin/log-aktivitas') ?>" href="<?= site_url('admin/log-aktivitas') ?>"><i class="bi bi-activity"></i><span>Log Aktivitas</span></a>
+            <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl transition <?= $linkClass('dokumentasi') ?>" href="<?= site_url('dokumentasi') ?>"><i class="bi bi-images"></i><span>Dokumentasi UMKM</span></a>
+
+        <?php elseif ($role === 'cs'): ?>
+            <div class="px-3 pb-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Layanan CS &amp; Sales</div>
+            <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl transition <?= $linkClass('cs/dashboard') ?>" href="<?= site_url('cs/dashboard') ?>"><i class="bi bi-headset"></i><span>Dashboard CS / Sales</span></a>
+            <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl transition <?= $linkClass('cs/pelanggan') ?>" href="<?= site_url('cs/pelanggan') ?>"><i class="bi bi-people-fill"></i><span>Data Pelanggan</span></a>
+            <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl transition <?= $linkClass('cs/interaksi') ?>" href="<?= site_url('cs/interaksi') ?>"><i class="bi bi-chat-left-text-fill"></i><span>Jejak Interaksi</span></a>
+            <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl transition <?= $linkClass('cs/pipeline') ?>" href="<?= site_url('cs/pipeline') ?>"><i class="bi bi-kanban-fill"></i><span>Sales Pipeline</span></a>
+            <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl transition <?= $linkClass('cs/komplain') ?>" href="<?= site_url('cs/komplain') ?>"><i class="bi bi-life-preserver"></i><span>Tiket Komplain</span></a>
+            <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl transition <?= $linkClass('cs/inbox') ?>" href="<?= site_url('cs/inbox') ?>"><i class="bi bi-inbox-fill"></i><span>Omnichannel Inbox</span></a>
+            <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl transition <?= $linkClass('cs/log-aktivitas') ?>" href="<?= site_url('cs/log-aktivitas') ?>"><i class="bi bi-activity"></i><span>Log Aktivitas</span></a>
             <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl transition <?= $linkClass('dokumentasi') ?>" href="<?= site_url('dokumentasi') ?>"><i class="bi bi-images"></i><span>Dokumentasi UMKM</span></a>
 
         <?php else: ?>
@@ -69,11 +93,13 @@ $linkClass = static function (string $prefix) use ($uri): string {
             </a>
             <?php if ($role === 'customer'): ?>
                 <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl transition <?= $linkClass('user/pesanan') ?>" href="<?= site_url('user/pesanan') ?>"><i class="bi bi-box-seam-fill"></i><span>Pesanan &amp; Status Cucian</span></a>
+                <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl transition <?= $linkClass('user/komplain') ?>" href="<?= site_url('user/komplain') ?>"><i class="bi bi-life-preserver"></i><span>Komplain &amp; Bantuan</span></a>
                 <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl transition <?= $linkClass('user/promo') ?>" href="<?= site_url('user/promo') ?>"><i class="bi bi-ticket-perforated-fill"></i><span>Promo &amp; Voucher</span></a>
                 <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl transition <?= $linkClass('user/profil') ?>" href="<?= site_url('user/profil') ?>"><i class="bi bi-person-badge-fill"></i><span>Profil, Poin &amp; Riwayat</span></a>
             <?php endif; ?>
             <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl transition <?= $linkClass('user/ulasan') ?>" href="<?= site_url('user/ulasan') ?>"><i class="bi bi-chat-heart-fill"></i><span>Ulasan Pelanggan</span></a>
             <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl transition <?= $linkClass('user/dokumentasi') ?>" href="<?= site_url('user/dokumentasi') ?>"><i class="bi bi-images"></i><span>Dokumentasi UMKM</span></a>
+            <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl transition <?= $linkClass('kontak') ?>" href="<?= site_url('kontak') ?>"><i class="bi bi-envelope-paper-fill"></i><span>Hubungi Kami</span></a>
 
             <?php if ($role === 'guest'): ?>
                 <div class="px-3 pt-4 pb-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Akun Member</div>

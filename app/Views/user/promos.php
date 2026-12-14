@@ -2,17 +2,28 @@
 
 <?= $this->section('content') ?>
 <div class="space-y-6">
-    <?php if ($rfm): ?>
-        <section class="rounded-2xl bg-gradient-to-r from-ocean-900 to-ocean-700 text-white p-6 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <?php if ($rfm):
+        $custCat = $rfm['customer_category'] ?? 'Baru';
+    ?>
+        <section class="rounded-2xl p-6 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-white <?= $custCat === 'VIP'
+            ? 'bg-gradient-to-r from-amber-700 via-amber-600 to-ocean-800'
+            : 'bg-gradient-to-r from-ocean-900 to-ocean-700' ?>">
             <div>
-                <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-aqua-500/20 text-aqua-300 border border-aqua-400/30">
-                    Status Member: <?= esc($rfm['segment_label']) ?>
-                </span>
-                <h2 class="text-xl font-extrabold mt-2">Voucher &amp; Keuntungan Khusus Member</h2>
-                <p class="text-xs text-slate-300 mt-1">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-white/15 text-white border border-white/25">
+                        Kategori Member: <?= esc($custCat) ?>
+                    </span>
+                    <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-aqua-500/20 text-aqua-200 border border-aqua-400/30">
+                        Segmen RFM: <?= esc($rfm['segment_label']) ?>
+                    </span>
+                </div>
+                <h2 class="text-xl font-extrabold mt-2">
+                    <?= $custCat === 'VIP' ? 'Keuntungan Eksklusif Pelanggan VIP' : ($custCat === 'Loyal' ? 'Voucher Apresiasi Member Loyal' : 'Paket Sambutan & Promo Member Baru') ?>
+                </h2>
+                <p class="text-xs text-slate-100 mt-1">
                     Level Anda: <strong><?= esc($rfm['tier_label']) ?></strong> &bull;
                     Total Poin: <strong><?= (int) $rfm['points'] ?> Poin Loyalitas</strong>.
-                    Semakin sering mencuci, semakin besar diskon eksklusif yang terbuka otomatis!
+                    <?= $custCat === 'VIP' ? 'Sebagai VIP, voucher diskon tertinggi (CHAMP20) aktif otomatis untuk akun Anda.' : 'Semakin rutin mencuci, semakin besar promo eksklusif yang terbuka.' ?>
                 </p>
             </div>
             <a href="<?= site_url('user/katalog') ?>" class="shrink-0 px-4 py-2.5 rounded-xl bg-gradient-to-r from-aqua-500 to-mint-500 text-white text-xs font-extrabold">

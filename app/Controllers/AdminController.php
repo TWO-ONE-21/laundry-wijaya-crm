@@ -3,9 +3,15 @@
 namespace App\Controllers;
 
 use App\Libraries\AccountService;
+use App\Libraries\AutomationService;
+use App\Libraries\ComplaintService;
+use App\Libraries\CustomerCrmService;
+use App\Libraries\OmnichannelService;
 use App\Libraries\PromotionCrudService;
 use App\Libraries\ServiceCrudService;
+use App\Models\ActivityLogModel;
 use App\Models\CustomerCartModel;
+use App\Models\InteractionModel;
 use App\Models\NotificationModel;
 use App\Models\OrderItemModel;
 use App\Models\OrderModel;
@@ -51,9 +57,12 @@ class AdminController extends BaseController
 
     public function dashboard()
     {
+        (new AutomationService())->runDailyAutomation(false);
+
         return view('admin/dashboard', array_merge([
-            'title'     => 'Dashboard Operasional - Admin Laundry Wijaya',
-            'pageTitle' => 'Dashboard Operasional & Kasir',
+            'title'      => 'Dashboard Operasional - Admin Laundry Wijaya',
+            'pageTitle'  => 'Dashboard Operasional & Kasir',
+            'indicators' => (new RfmAnalyticsModel())->getExecutiveIndicators(),
         ], $this->getDashboardMetrics()));
     }
 
@@ -196,8 +205,7 @@ class AdminController extends BaseController
 
         if ($nextStatus === 'completed' && ! empty($order['user_id'])) {
             $uid = (int) $order['user_id'];
-            $rfm = (new RfmAnalyticsModel())->getCustomerRfmByUserId($uid);
-            (new UserModel())->syncLoyaltyPoints($uid, (int) $rfm['points']);
+            (new CustomerCrmService())->syncAfterOrderEvent($uid, true);
         }
 
         if (! empty($order['user_id'])) {
@@ -354,10 +362,7 @@ class AdminController extends BaseController
         }
 
         if ($userId > 0) {
-            if ($initialStatus === 'completed') {
-                $rfm = (new RfmAnalyticsModel())->getCustomerRfmByUserId($userId);
-                (new UserModel())->syncLoyaltyPoints($userId, (int) $rfm['points']);
-            }
+            (new CustomerCrmService())->syncAfterOrderEvent($userId, $initialStatus === 'completed');
             (new NotificationModel())->pushForUser(
                 $userId,
                 'Pesanan Kasir Outlet Dicatat',
@@ -410,28 +415,29 @@ class AdminController extends BaseController
 
     public function customers()
     {
-        return view('admin/customers', [
+        $data = (new CustomerCrmService())->getCustomersPageData($this->request->getGet());
+
+        return view('shared/customers_manage', array_merge($data, [
             'title'     => 'Data Pelanggan - Admin',
-            'pageTitle' => 'Data Pelanggan & Member Laundry',
-            'customers' => (new RfmAnalyticsModel())->getCustomerRfmList(),
-        ]);
+            'pageTitle' => 'Manajemen Data Pelanggan (Baru / Loyal / VIP)',
+            'baseRoute' => 'admin',
+        ]));
     }
 
     public function customerDetail(int $id)
     {
-        $customer = (new UserModel())->where('role', 'customer')->find($id);
-        if (! $customer) {
+        $detail = (new CustomerCrmService())->getCustomerDetailData($id);
+        if (! $detail) {
             return redirect()->to(site_url('admin/pelanggan'))->with('error', 'Data pelanggan tidak ditemukan.');
         }
 
-        return view('shared/customer_detail', [
-            'title'     => 'Detail Pelanggan - ' . $customer['name'],
-            'pageTitle' => 'Detail Pelanggan & Bukti Pembayaran',
+        return view('shared/customer_detail', array_merge($detail, [
+            'title'     => 'Detail Pelanggan - ' . $detail['customer']['name'],
+            'pageTitle' => 'Profil 360° Pelanggan & Jejak Interaksi',
             'baseRoute' => 'admin',
-            'customer'  => $customer,
-            'rfm'       => (new RfmAnalyticsModel())->getCustomerRfmByUserId($id),
-            'orders'    => (new OrderModel())->getCustomerOrders($id),
-        ]);
+            'channels'  => InteractionModel::CHANNELS,
+            'intTypes'  => InteractionModel::TYPES,
+        ]));
     }
 
     public function carts()
@@ -456,34 +462,78 @@ class AdminController extends BaseController
 
     public function addCustomer()
     {
-        $res = (new AccountService())->saveAccount($this->request, null, false, false, false, 'user123', 'customer', true);
-        if (! $res['ok']) {
-            return redirect()->to(site_url('admin/pelanggan'))->withInput()->with('error', implode(' ', $res['errors']));
-        }
-
-        $customPass = trim((string) $this->request->getPost('password'));
-        $msg        = $customPass !== ''
-            ? 'Member pelanggan baru berhasil ditambahkan.'
-            : 'Member pelanggan baru berhasil ditambahkan (kata sandi awal: user123).';
-
-        return redirect()->to(site_url('admin/pelanggan'))
-            ->with('success', $msg);
+        $res = (new CustomerCrmService())->saveCustomer($this->request, null);
+        return redirect()->to(site_url('admin/pelanggan'))->withInput()
+            ->with($res['ok'] ? 'success' : 'error', $res['message']);
     }
 
     public function updateCustomer(int $id)
     {
-        $customer = (new UserModel())->where('role', 'customer')->find($id);
-        if (! $customer) {
-            return redirect()->to(site_url('admin/pelanggan'))->with('error', 'Data pelanggan tidak ditemukan.');
-        }
+        $res = (new CustomerCrmService())->saveCustomer($this->request, $id);
+        return redirect()->back()
+            ->with($res['ok'] ? 'success' : 'error', $res['message']);
+    }
 
-        $res = (new AccountService())->saveAccount($this->request, $id);
-        if (! $res['ok']) {
-            return redirect()->to(site_url('admin/pelanggan'))->with('error', implode(' ', $res['errors']));
-        }
-
+    public function deleteCustomer(int $id)
+    {
+        $res = (new CustomerCrmService())->deleteCustomer($id);
         return redirect()->to(site_url('admin/pelanggan'))
-            ->with('success', 'Data member ' . $res['user']['name'] . ' berhasil diperbarui.');
+            ->with($res['ok'] ? 'success' : 'error', $res['message']);
+    }
+
+    public function interactions()
+    {
+        $filters = [
+            'channel' => trim((string) ($this->request->getGet('channel') ?? '')),
+            'type'    => trim((string) ($this->request->getGet('type') ?? '')),
+            'status'  => trim((string) ($this->request->getGet('status') ?? '')),
+            'q'       => trim((string) ($this->request->getGet('q') ?? '')),
+        ];
+
+        return view('shared/interactions', [
+            'title'        => 'Jejak Interaksi Pelanggan - Admin',
+            'pageTitle'    => 'Manajemen Interaksi & Komunikasi Pelanggan',
+            'baseRoute'    => 'admin',
+            'interactions' => (new InteractionModel())->getList($filters, 120),
+            'customers'    => (new UserModel())->getCustomers(),
+            'channels'     => InteractionModel::CHANNELS,
+            'intTypes'     => InteractionModel::TYPES,
+            'statusMeta'   => InteractionModel::STATUS_META,
+            'filters'      => $filters,
+        ]);
+    }
+
+    public function addInteraction()
+    {
+        $res = (new CustomerCrmService())->recordInteraction($this->request, (int) session('user_id'));
+        return redirect()->back()->with($res['ok'] ? 'success' : 'error', $res['message']);
+    }
+
+    public function updateInteractionStatus(int $id)
+    {
+        $res = (new CustomerCrmService())->updateInteractionStatus($id, (string) $this->request->getPost('status'));
+        return redirect()->back()->with($res['ok'] ? 'success' : 'error', $res['message']);
+    }
+
+    public function pipeline()
+    {
+        $board = (new CustomerCrmService())->getPipelineBoardData($this->request->getGet('q'));
+
+        return view('shared/pipeline', array_merge($board, [
+            'title'     => 'Sales Pipeline - Admin',
+            'pageTitle' => 'Sales Pipeline Pelanggan (Prospek → Loyal)',
+            'baseRoute' => 'admin',
+        ]));
+    }
+
+    public function movePipeline(int $id)
+    {
+        $res = (new CustomerCrmService())->movePipelineStage(
+            $id,
+            (string) $this->request->getPost('pipeline_stage'),
+            $this->request->getPost('pipeline_notes')
+        );
+        return redirect()->back()->with($res['ok'] ? 'success' : 'error', $res['message']);
     }
 
     public function promotions()
@@ -567,5 +617,146 @@ class AdminController extends BaseController
             'order' => $order,
             'store' => store_profile_cached(),
         ]);
+    }
+
+    public function activityLogs()
+    {
+        $data = (new ActivityLogModel())->buildFilterViewData($this->request->getGet());
+
+        return view('shared/activity_logs', array_merge($data, [
+            'title'     => 'Log Aktivitas Keamanan - Admin',
+            'pageTitle' => 'Log Aktivitas & Audit Keamanan',
+            'roleBase'  => 'admin',
+        ]));
+    }
+
+    public function complaints()
+    {
+        $data = (new ComplaintService())->getManageListData($this->request->getGet());
+
+        return view('shared/complaints_manage', array_merge($data, [
+            'title'     => 'Manajemen Komplain - Admin',
+            'pageTitle' => 'Tiket Komplain & Dukungan Pelanggan',
+            'baseRoute' => 'admin',
+        ]));
+    }
+
+    public function addComplaint()
+    {
+        $res = (new ComplaintService())->createCrossChannelTicket($this->request, (int) session('user_id'));
+        return redirect()->to(site_url('admin/komplain'))->with($res['ok'] ? 'success' : 'error', $res['message']);
+    }
+
+    public function complaintDetail(int $id)
+    {
+        $data = (new ComplaintService())->getDetailViewData($id);
+        if (! $data) {
+            return redirect()->to(site_url('admin/komplain'))->with('error', 'Tiket komplain tidak ditemukan.');
+        }
+
+        return view('shared/complaint_detail', array_merge($data, [
+            'title'     => 'Tiket ' . $data['ticket']['ticket_code'] . ' - Admin',
+            'pageTitle' => 'Penanganan Tiket ' . $data['ticket']['ticket_code'],
+            'baseRoute' => 'admin',
+        ]));
+    }
+
+    public function replyComplaint(int $id)
+    {
+        $res = (new ComplaintService())->addReply(
+            $id,
+            (int) session('user_id'),
+            'admin',
+            (string) $this->request->getPost('message'),
+            (string) ($this->request->getPost('channel') ?: 'web'),
+            $this->request->getPost('next_status') ?: null
+        );
+
+        return redirect()->to(site_url('admin/komplain/' . $id))->with($res['ok'] ? 'success' : 'error', $res['message']);
+    }
+
+    public function updateComplaintStatus(int $id)
+    {
+        $res = (new ComplaintService())->updateStatus(
+            $id,
+            (string) $this->request->getPost('status'),
+            $this->request->getPost('assigned_to') ? (int) $this->request->getPost('assigned_to') : null,
+            $this->request->getPost('priority') ?: null
+        );
+
+        return redirect()->to(site_url('admin/komplain/' . $id))->with($res['ok'] ? 'success' : 'error', $res['message']);
+    }
+
+    public function mergeComplaint(int $id)
+    {
+        $res = (new ComplaintService())->mergeTickets(
+            $id,
+            (int) $this->request->getPost('target_complaint_id'),
+            (int) session('user_id')
+        );
+
+        return redirect()->back()->with($res['ok'] ? 'success' : 'error', $res['message']);
+    }
+
+    public function inbox()
+    {
+        $data = (new OmnichannelService())->getInboxPageData($this->request->getGet());
+        return view('shared/omnichannel', array_merge($data, [
+            'title'     => 'Omnichannel Inbox - Admin',
+            'pageTitle' => 'Unified Omnichannel Inbox (Web / Live Chat / WA / Email / IG)',
+            'baseRoute' => 'admin',
+        ]));
+    }
+
+    public function saveInbox()
+    {
+        $res = (new OmnichannelService())->saveInboundOrReply($this->request, (int) session('user_id'));
+        return redirect()->to(site_url('admin/inbox'))->with($res['ok'] ? 'success' : 'error', $res['message']);
+    }
+
+    public function convertInboxToComplaint(int $id)
+    {
+        $res = (new OmnichannelService())->convertToComplaint($id, (int) session('user_id'), 'admin');
+        if (! empty($res['redirect'])) {
+            return redirect()->to($res['redirect'])->with('success', $res['message']);
+        }
+        return redirect()->to(site_url('admin/inbox'))->with($res['ok'] ? 'success' : 'error', $res['message']);
+    }
+
+    public function automation()
+    {
+        $data = (new AutomationService())->getPageData($this->request->getGet('trigger'));
+        return view('shared/automation', array_merge($data, [
+            'title'     => 'Otomatisasi Email & Promo - Admin',
+            'pageTitle' => 'Otomatisasi E-CRM (Ultah, Pasif 30 Hari & Pengingat Bayar)',
+            'baseRoute' => 'admin',
+        ]));
+    }
+
+    public function saveAutomationConfig()
+    {
+        $res = (new AutomationService())->saveConfig($this->request);
+        return redirect()->to(site_url('admin/otomatisasi'))->with($res['ok'] ? 'success' : 'error', $res['message']);
+    }
+
+    public function runAutomation()
+    {
+        $res = (new AutomationService())->runDailyAutomation(true);
+        return redirect()->to(site_url('admin/otomatisasi'))->with(
+            'success',
+            "Otomatisasi dijalankan: Ultah ({$res['birthday']}), Pasif ≥30 Hari ({$res['inactive_30d']}), Pengingat Bayar ({$res['payment_reminder']})."
+        );
+    }
+
+    public function testAutomationEmail()
+    {
+        $res = (new AutomationService())->sendManualTest($this->request);
+        return redirect()->to(site_url('admin/otomatisasi'))->with($res['ok'] ? 'success' : 'error', $res['message']);
+    }
+
+    public function quickWinBack(int $id)
+    {
+        $res = (new AutomationService())->sendQuickWinBack($id);
+        return redirect()->back()->with($res['ok'] ? 'success' : 'error', $res['message']);
     }
 }

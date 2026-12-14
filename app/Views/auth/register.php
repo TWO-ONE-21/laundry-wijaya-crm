@@ -1,16 +1,6 @@
 <?php $store = $store ?? store_profile_cached(); ?>
 <!DOCTYPE html>
-<html lang="id"
-      x-data="{
-          darkMode: document.documentElement.classList.contains('dark'),
-          showPass: false,
-          toggleTheme() {
-              this.darkMode = !this.darkMode;
-              document.documentElement.classList.toggle('dark', this.darkMode);
-              localStorage.setItem('laundry_theme', this.darkMode ? 'dark' : 'light');
-          }
-      }"
-      :class="{ 'dark': darkMode }">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -21,6 +11,11 @@
             if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
                 document.documentElement.classList.add('dark');
             }
+            window.__lwToggleTheme = function () {
+                const isDark = !document.documentElement.classList.contains('dark');
+                document.documentElement.classList.toggle('dark', isDark);
+                localStorage.setItem('laundry_theme', isDark ? 'dark' : 'light');
+            };
         })();
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -45,16 +40,25 @@
     </script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 </head>
-<body class="bg-ocean-50 text-slate-900 dark:bg-ocean-950 dark:text-slate-100 font-sans antialiased min-h-screen flex items-center justify-center p-4">
+<body x-data="{ showPass: false }"
+      class="bg-ocean-50 text-slate-900 dark:bg-ocean-950 dark:text-slate-100 font-sans antialiased min-h-screen flex items-center justify-center p-4">
 
     <div class="w-full max-w-4xl">
         <div class="flex items-center justify-between mb-4">
             <a href="<?= site_url('user/katalog') ?>" class="inline-flex items-center gap-2 text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-aqua-600 dark:hover:text-aqua-400">
                 <i class="bi bi-arrow-left"></i> Kembali ke Katalog
             </a>
-            <button type="button" @click="toggleTheme()"
-                    class="p-2.5 rounded-xl bg-white dark:bg-ocean-900 border border-slate-200 dark:border-ocean-700 text-slate-700 dark:text-aqua-400 shadow-xs">
-                <i class="bi" :class="darkMode ? 'bi-sun-fill' : 'bi-moon-stars-fill'"></i>
+            <button type="button" onclick="window.__lwToggleTheme && window.__lwToggleTheme()"
+                    title="Ganti Tema Terang / Gelap"
+                    aria-label="Ganti Tema Terang / Gelap"
+                    class="w-9 h-9 inline-flex items-center justify-center rounded-xl bg-white dark:bg-ocean-900 border border-slate-200 dark:border-ocean-700 text-slate-700 dark:text-aqua-400 shadow-xs">
+                <svg class="w-4 h-4 dark:hidden" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                    <path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278"/>
+                    <path d="M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.73 1.73 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.73 1.73 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.73 1.73 0 0 0 1.097-1.097zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.16 1.16 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.16 1.16 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732z"/>
+                </svg>
+                <svg class="w-4 h-4 hidden dark:block" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                    <path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0m0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13m8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5M3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8m10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0m-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0m9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707M4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708"/>
+                </svg>
             </button>
         </div>
 
@@ -90,7 +94,7 @@
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <div>
                             <label for="email" class="block text-xs font-bold mb-1">Email</label>
                             <input type="email" id="email" name="email" value="<?= esc(old('email')) ?>" required placeholder="email@gmail.com"
@@ -99,6 +103,11 @@
                         <div>
                             <label for="phone" class="block text-xs font-bold mb-1">No. WhatsApp</label>
                             <input type="text" id="phone" name="phone" value="<?= esc(old('phone')) ?>" required placeholder="08xxxxxxxxxx"
+                                   class="w-full px-3.5 py-2 rounded-xl bg-ocean-50 dark:bg-ocean-800 border border-slate-200 dark:border-ocean-700 text-sm focus:outline-none focus:ring-2 focus:ring-aqua-500">
+                        </div>
+                        <div>
+                            <label for="birth_date" class="block text-xs font-bold mb-1">Tanggal Lahir</label>
+                            <input type="date" id="birth_date" name="birth_date" value="<?= esc(old('birth_date')) ?>"
                                    class="w-full px-3.5 py-2 rounded-xl bg-ocean-50 dark:bg-ocean-800 border border-slate-200 dark:border-ocean-700 text-sm focus:outline-none focus:ring-2 focus:ring-aqua-500">
                         </div>
                     </div>

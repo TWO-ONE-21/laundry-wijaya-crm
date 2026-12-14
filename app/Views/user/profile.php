@@ -5,12 +5,12 @@
     <!-- Kiri: Skor RFM & Poin PBL -->
     <div class="space-y-5">
         <section class="rounded-2xl bg-gradient-to-br from-ocean-950 via-ocean-900 to-ocean-700 text-white p-6 shadow-md space-y-4">
-            <div class="flex items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
                 <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-aqua-500/20 text-aqua-300 border border-aqua-400/30">
                     <?= esc($rfm['segment_label']) ?>
                 </span>
                 <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-400/20 text-amber-200 border border-amber-300/30">
-                    <i class="bi <?= esc($rfm['tier_icon']) ?> mr-1"></i> Tier <?= esc($rfm['tier_label']) ?>
+                    Kategori <?= esc($user['customer_category'] ?? ($rfm['customer_category'] ?? 'Baru')) ?> &bull; <?= esc($rfm['tier_label']) ?>
                 </span>
             </div>
 
@@ -67,6 +67,11 @@
                     <div>
                         <label class="block text-xs font-bold mb-1">No. WhatsApp</label>
                         <input type="text" name="phone" value="<?= esc(old('phone', $user['phone'])) ?>" required
+                               class="w-full px-3.5 py-2.5 rounded-xl bg-ocean-50 dark:bg-ocean-800 border border-slate-200 dark:border-ocean-700 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1">Tanggal Lahir (untuk Voucher Ulang Tahun)</label>
+                        <input type="date" name="birth_date" value="<?= esc(old('birth_date', $user['birth_date'] ?? '')) ?>"
                                class="w-full px-3.5 py-2.5 rounded-xl bg-ocean-50 dark:bg-ocean-800 border border-slate-200 dark:border-ocean-700 text-sm">
                     </div>
                 </div>
