@@ -2,7 +2,6 @@
 
 <?= $this->section('content') ?>
 <div class="space-y-6" x-data="{ editModal: false, editSrv: {} }">
-    <!-- Form Tambah Layanan -->
     <section class="rounded-2xl bg-white dark:bg-ocean-900 border border-slate-200/80 dark:border-ocean-700 p-6 shadow-sm space-y-4">
         <div>
             <h2 class="text-base font-extrabold">Tambah Layanan &amp; Tarif Laundry Baru</h2>
@@ -73,7 +72,6 @@
         </form>
     </section>
 
-    <!-- Daftar Layanan -->
     <section class="rounded-2xl bg-white dark:bg-ocean-900 border border-slate-200/80 dark:border-ocean-700 shadow-sm overflow-hidden">
         <div class="p-5 border-b border-slate-100 dark:border-ocean-800 flex flex-wrap items-center justify-between gap-3">
             <h2 class="text-base font-extrabold">Daftar Layanan Aktif &amp; Tarif (<?= count($services) ?>)</h2>
@@ -144,7 +142,6 @@
         </div>
     </section>
 
-    <!-- Modal Edit Layanan -->
     <div x-show="editModal" x-cloak class="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4">
         <div @click.outside="editModal = false" class="w-full max-w-lg rounded-2xl bg-white dark:bg-ocean-900 border border-slate-200 dark:border-ocean-700 p-6 shadow-2xl space-y-4">
             <div class="flex items-center justify-between">

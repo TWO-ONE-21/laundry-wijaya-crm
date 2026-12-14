@@ -86,7 +86,6 @@ $appCfg     = [
       x-init="init()"
       class="bg-ocean-50 text-slate-900 dark:bg-ocean-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200 min-h-screen flex flex-col">
 
-    <!-- Mobile Sidebar Backdrop -->
     <div x-show="sidebarOpen" x-cloak @click="sidebarOpen = false"
          class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-40 lg:hidden no-print"></div>
 
@@ -96,7 +95,6 @@ $appCfg     = [
         <div class="flex-1 flex flex-col min-w-0 lg:pl-64">
             <?= $this->include('layout/navbar') ?>
 
-            <!-- Flash Messages -->
             <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-4 space-y-2 no-print">
                 <?php if ($msg = session()->getFlashdata('success')): ?>
                     <div class="rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 px-4 py-3 text-sm text-emerald-800 dark:text-emerald-200 flex items-center gap-2.5 shadow-xs">
@@ -127,7 +125,6 @@ $appCfg     = [
     </div>
 
     <?php if ($canUseCart): ?>
-        <!-- Slide-Over Cart Drawer -->
         <div x-show="cartOpen" x-cloak class="fixed inset-0 z-50 flex justify-end no-print">
             <div @click="cartOpen = false" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs"></div>
             <aside x-show="cartOpen" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="translate-x-full" x-transition:enter-end="translate-x-0"
@@ -201,7 +198,6 @@ $appCfg     = [
         </div>
     <?php endif; ?>
 
-    <!-- Global Lightbox Modal (Dokumentasi & Bukti Pembayaran) -->
     <div x-show="lightbox.open" x-cloak x-transition
          @keydown.escape.window="lightbox.open = false"
          class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4 no-print">
@@ -240,7 +236,6 @@ $appCfg     = [
         </div>
     </div>
 
-    <!-- Floating Live Chat Widget untuk Guest & Customer (Poin 9) -->
     <?php if ($canUseCart): ?>
         <div x-data="{
                 chatOpen: false,
@@ -335,7 +330,6 @@ $appCfg     = [
         </div>
     <?php endif; ?>
 
-    <!-- Floating Toast Notification -->
     <div x-show="toast.show" x-cloak x-transition
          class="fixed bottom-5 left-5 z-50 max-w-sm rounded-2xl px-4 py-3 text-sm font-bold shadow-2xl flex items-center gap-2.5 border no-print"
          :class="toast.type === 'error'

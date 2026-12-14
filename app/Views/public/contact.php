@@ -2,7 +2,6 @@
 
 <?= $this->section('content') ?>
 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-    <!-- Kiri: Kanal Resmi Laundry Wijaya -->
     <div class="space-y-4">
         <section class="rounded-2xl bg-gradient-to-br from-ocean-900 via-ocean-800 to-ocean-700 text-white p-6 shadow-md space-y-4">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-extrabold text-aqua-300">
@@ -38,7 +37,6 @@
         </section>
     </div>
 
-    <!-- Kanan: Form Kontak Terintegrasi -->
     <div class="lg:col-span-2">
         <section class="rounded-2xl bg-white dark:bg-ocean-900 border border-slate-200/80 dark:border-ocean-700 p-6 sm:p-7 shadow-sm space-y-4">
             <div>

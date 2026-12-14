@@ -53,7 +53,6 @@
                  if (this.promoValid && res.data.code) this.promoCode = res.data.code;
              }
          }'>
-        <!-- Kiri: Daftar Layanan di Keranjang & Promo -->
         <div class="lg:col-span-2 space-y-5">
             <section class="rounded-2xl bg-white dark:bg-ocean-900 border border-slate-200/80 dark:border-ocean-700 p-5 sm:p-6 shadow-sm space-y-4">
                 <div class="flex items-center justify-between gap-2">
@@ -98,7 +97,6 @@
                 </div>
             </section>
 
-            <!-- Kode Promo & Voucher -->
             <section class="rounded-2xl bg-white dark:bg-ocean-900 border border-slate-200/80 dark:border-ocean-700 p-5 sm:p-6 shadow-sm space-y-3">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <h2 class="text-base font-extrabold">Kode Promo &amp; Voucher Member</h2>
@@ -136,7 +134,6 @@
             </section>
         </div>
 
-        <!-- Kanan: Form Pengiriman, Pembayaran & Konfirmasi -->
         <div>
             <form action="<?= site_url('user/checkout/proses') ?>" method="post" enctype="multipart/form-data"
                   class="rounded-2xl bg-white dark:bg-ocean-900 border border-slate-200/80 dark:border-ocean-700 p-5 sm:p-6 shadow-sm space-y-4">
@@ -145,7 +142,6 @@
 
                 <h2 class="text-base font-extrabold">Pengiriman &amp; Pembayaran</h2>
 
-                <!-- Metode Pemenuhan -->
                 <div class="space-y-2">
                     <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">Opsi Serah Terima Cucian</label>
                     <div class="grid grid-cols-2 gap-2">
@@ -179,7 +175,6 @@
                     </div>
                 </div>
 
-                <!-- Metode Pembayaran -->
                 <div class="space-y-2 pt-2 border-t border-slate-100 dark:border-ocean-800">
                     <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">Metode Pembayaran</label>
                     <div class="grid grid-cols-3 gap-2">
@@ -201,7 +196,6 @@
                     </div>
                 </div>
 
-                <!-- Box Transfer Bank (Pilih Bank + 1 No Rekening Salin) -->
                 <div x-show="payMethod === 'transfer'" x-cloak class="rounded-2xl p-3.5 bg-ocean-50 dark:bg-ocean-800/70 border border-slate-200 dark:border-ocean-700 space-y-2.5">
                     <div>
                         <label for="transfer_bank" class="block text-[11px] font-bold mb-1">Pilih Bank Tujuan</label>
@@ -224,7 +218,6 @@
                     </div>
                 </div>
 
-                <!-- Box QRIS Statis -->
                 <div x-show="payMethod === 'qris'" x-cloak class="rounded-2xl p-3.5 bg-ocean-50 dark:bg-ocean-800/70 border border-slate-200 dark:border-ocean-700 text-center space-y-2">
                     <img src="<?= esc($qrisImg) ?>" alt="QRIS Statis Laundry Wijaya" class="w-36 mx-auto rounded-xl bg-white p-1.5 border border-slate-200">
                     <div class="text-[11px] text-slate-500 dark:text-slate-400">
@@ -232,14 +225,12 @@
                     </div>
                 </div>
 
-                <!-- Upload Bukti Bayar (Transfer / QRIS) -->
                 <div x-show="payMethod === 'transfer' || payMethod === 'qris'" x-cloak class="space-y-1.5">
                     <label for="payment_proof" class="block text-xs font-bold">Unggah Bukti Pembayaran (opsional sekarang / bisa menyusul)</label>
                     <input type="file" id="payment_proof" name="payment_proof" accept="image/*,.pdf"
                            class="w-full text-xs file:mr-2.5 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:font-bold file:bg-aqua-500/15 file:text-aqua-600 dark:file:text-aqua-400 rounded-xl border border-slate-200 dark:border-ocean-700 bg-ocean-50 dark:bg-ocean-800 p-1.5">
                 </div>
 
-                <!-- Ringkasan Total -->
                 <div class="pt-3 border-t border-slate-100 dark:border-ocean-800 space-y-1.5 text-xs">
                     <div class="flex justify-between">
                         <span class="text-slate-500">Subtotal Layanan</span>

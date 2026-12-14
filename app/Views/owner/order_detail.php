@@ -21,7 +21,6 @@ $isPickup = ($order['fulfillment_type'] ?? 'pickup') === 'pickup';
         </div>
     </div>
 
-    <!-- Ringkasan Status & Jejak Cucian -->
     <section class="rounded-2xl bg-white dark:bg-ocean-900 border border-slate-200/80 dark:border-ocean-700 p-5 sm:p-6 shadow-sm space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -39,10 +38,8 @@ $isPickup = ($order['fulfillment_type'] ?? 'pickup') === 'pickup';
         </div>
     </section>
 
-    <!-- Bukti Pembayaran -->
     <?= view('shared/payment_box', ['order' => $order, 'store' => $store, 'canUploadProof' => false]) ?>
 
-    <!-- Rincian Layanan & Tagihan -->
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
         <section class="lg:col-span-2 rounded-2xl bg-white dark:bg-ocean-900 border border-slate-200/80 dark:border-ocean-700 p-5 sm:p-6 shadow-sm">
             <h2 class="text-base font-extrabold mb-3">Rincian Item Cucian</h2>

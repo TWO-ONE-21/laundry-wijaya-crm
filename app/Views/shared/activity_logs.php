@@ -2,7 +2,6 @@
 
 <?= $this->section('content') ?>
 <div class="space-y-6">
-    <!-- Filter Audit Log -->
     <section class="rounded-2xl bg-white dark:bg-ocean-900 border border-slate-200/80 dark:border-ocean-700 p-5 shadow-sm">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
             <div>
@@ -36,7 +35,6 @@
         </form>
     </section>
 
-    <!-- Tabel Log Aktivitas -->
     <section class="rounded-2xl bg-white dark:bg-ocean-900 border border-slate-200/80 dark:border-ocean-700 shadow-sm overflow-hidden">
         <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-sm">

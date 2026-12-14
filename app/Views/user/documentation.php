@@ -44,7 +44,6 @@ $docGroups = [
 ?>
 
 <div class="space-y-6">
-    <!-- Header Info UMKM -->
     <section class="rounded-2xl bg-white dark:bg-ocean-900 border border-slate-200/80 dark:border-ocean-700 p-6 shadow-sm space-y-5">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
@@ -89,7 +88,6 @@ $docGroups = [
         </div>
     </section>
 
-    <!-- Galeri 13 Foto Asli -->
     <?php foreach ($docGroups as $grp): ?>
         <section class="rounded-2xl bg-white dark:bg-ocean-900 border border-slate-200/80 dark:border-ocean-700 p-6 shadow-sm space-y-4">
             <div>

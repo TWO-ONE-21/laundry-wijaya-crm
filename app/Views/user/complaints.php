@@ -2,7 +2,6 @@
 
 <?= $this->section('content') ?>
 <div class="space-y-6">
-    <!-- Ringkasan Status Tiket Saya -->
     <section class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
         <div class="rounded-2xl bg-ocean-900 text-white p-4 border border-ocean-700 shadow-sm">
             <div class="text-xs opacity-75 font-bold">Total Tiket Saya</div>
@@ -22,7 +21,6 @@
         </div>
     </section>
 
-    <!-- Form Buat Tiket Komplain Baru (Self-Service) -->
     <section class="rounded-2xl bg-white dark:bg-ocean-900 border border-slate-200/80 dark:border-ocean-700 p-6 shadow-sm space-y-4">
         <div>
             <h2 class="text-base font-extrabold">Buat Tiket Komplain / Pengaduan Layanan</h2>
@@ -84,7 +82,6 @@
         </form>
     </section>
 
-    <!-- Daftar Tiket Komplain Pelanggan -->
     <section class="rounded-2xl bg-white dark:bg-ocean-900 border border-slate-200/80 dark:border-ocean-700 shadow-sm overflow-hidden">
         <div class="p-5 border-b border-slate-100 dark:border-ocean-800">
             <h2 class="text-base font-extrabold">Riwayat Tiket Komplain Saya (<?= count($complaints) ?>)</h2>

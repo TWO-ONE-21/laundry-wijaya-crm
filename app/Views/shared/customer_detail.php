@@ -62,7 +62,6 @@ $canOpenOrder = in_array($baseRoute, ['admin', 'owner'], true);
         </section>
     </div>
 
-    <!-- Jejak Interaksi Pelanggan -->
     <section class="rounded-2xl bg-white dark:bg-ocean-900 border border-slate-200/80 dark:border-ocean-700 p-5 sm:p-6 shadow-sm space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -110,7 +109,6 @@ $canOpenOrder = in_array($baseRoute, ['admin', 'owner'], true);
         <?php endif; ?>
     </section>
 
-    <!-- Riwayat Tiket Komplain Pelanggan (Poin 4 & Soal B.2) -->
     <section class="rounded-2xl bg-white dark:bg-ocean-900 border border-slate-200/80 dark:border-ocean-700 p-5 sm:p-6 shadow-sm space-y-3">
         <div class="flex items-center justify-between gap-2">
             <div>

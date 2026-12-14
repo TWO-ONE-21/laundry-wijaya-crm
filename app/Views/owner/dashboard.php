@@ -10,7 +10,6 @@ $periodOpts  = $dashboard['period_options'] ?? [];
 $recentOrds  = $dashboard['recent_orders'] ?? [];
 ?>
 <div class="space-y-6">
-    <!-- Header Analitik + Filter Periode -->
     <section class="rounded-2xl bg-gradient-to-br from-ocean-900 via-ocean-800 to-ocean-700 text-white p-6 shadow-md relative overflow-hidden">
         <div class="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-aqua-500/15 blur-2xl pointer-events-none"></div>
         <div class="relative flex flex-col lg:flex-row lg:items-center justify-between gap-4">
@@ -46,7 +45,6 @@ $recentOrds  = $dashboard['recent_orders'] ?? [];
         </div>
     </section>
 
-    <!-- 10 KPI Utama (Analytical CRM) -->
     <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
         <article class="rounded-2xl bg-white dark:bg-ocean-900 border border-slate-200/80 dark:border-ocean-700 p-4 shadow-sm">
             <div class="flex items-center justify-between text-xs font-bold text-slate-500 dark:text-slate-400">
@@ -139,7 +137,6 @@ $recentOrds  = $dashboard['recent_orders'] ?? [];
         </article>
     </section>
 
-    <!-- Chart.js: Line Omzet vs Target & Donut Segmen RFM -->
     <section class="grid grid-cols-1 lg:grid-cols-3 gap-5">
         <article class="lg:col-span-2 rounded-2xl bg-white dark:bg-ocean-900 border border-slate-200/80 dark:border-ocean-700 p-5 shadow-sm">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
@@ -181,7 +178,6 @@ $recentOrds  = $dashboard['recent_orders'] ?? [];
         </article>
     </section>
 
-    <!-- Leaderboard PBL Top 5 & Ulasan Terbaru -->
     <section class="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <article class="rounded-2xl bg-white dark:bg-ocean-900 border border-slate-200/80 dark:border-ocean-700 p-5 shadow-sm space-y-3">
             <div class="flex items-center justify-between gap-2">
@@ -221,10 +217,8 @@ $recentOrds  = $dashboard['recent_orders'] ?? [];
         ]) ?>
     </section>
 
-    <!-- 4 Indikator Analisis Pelanggan E-CRM (Poin 5) -->
     <?= view('shared/executive_indicators_card', ['baseRoute' => 'owner', 'indicators' => $indicators]) ?>
 
-    <!-- Transaksi Terbaru -->
     <section class="rounded-2xl bg-white dark:bg-ocean-900 border border-slate-200/80 dark:border-ocean-700 shadow-sm overflow-hidden">
         <div class="p-5 border-b border-slate-100 dark:border-ocean-800 flex flex-wrap items-center justify-between gap-2">
             <div>

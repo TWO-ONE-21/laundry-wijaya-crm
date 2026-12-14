@@ -2,7 +2,6 @@
 
 <?= $this->section('content') ?>
 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-    <!-- Kiri: Skor RFM & Poin PBL -->
     <div class="space-y-5">
         <section class="rounded-2xl bg-gradient-to-br from-ocean-950 via-ocean-900 to-ocean-700 text-white p-6 shadow-md space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -42,7 +41,6 @@
         </section>
     </div>
 
-    <!-- Kanan: Form Profil -->
     <div class="lg:col-span-2 space-y-5">
         <section class="rounded-2xl bg-white dark:bg-ocean-900 border border-slate-200/80 dark:border-ocean-700 p-6 shadow-sm">
             <h2 class="text-base font-extrabold mb-4">Perbarui Profil &amp; Akun Member</h2>

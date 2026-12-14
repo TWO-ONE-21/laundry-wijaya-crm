@@ -30,7 +30,6 @@
      }"
      x-init="setInterval(() => pollDashboard(), 12000)">
 
-    <!-- Alert Bukti Pembayaran Menunggu Verifikasi -->
     <div x-show="pendingProofs > 0" x-cloak
          class="rounded-2xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 p-4 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3 text-sm text-amber-900 dark:text-amber-200">
@@ -47,7 +46,6 @@
         </a>
     </div>
 
-    <!-- 6 Kartu Operasional -->
     <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
         <article class="rounded-2xl bg-white dark:bg-ocean-900 border border-slate-200/80 dark:border-ocean-700 p-5 shadow-sm flex items-center justify-between">
             <div>
@@ -106,10 +104,8 @@
         </article>
     </section>
 
-    <!-- 4 Indikator Analisis Pelanggan E-CRM (Poin 5) -->
     <?= view('shared/executive_indicators_card', ['baseRoute' => 'admin', 'indicators' => $indicators]) ?>
 
-    <!-- Pesanan Terbaru -->
     <section class="rounded-2xl bg-white dark:bg-ocean-900 border border-slate-200/80 dark:border-ocean-700 shadow-sm overflow-hidden">
         <div class="p-5 border-b border-slate-100 dark:border-ocean-800 flex items-center justify-between gap-2">
             <div>

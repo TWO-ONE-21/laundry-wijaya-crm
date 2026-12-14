@@ -2,7 +2,6 @@
 
 <?= $this->section('content') ?>
 <div class="space-y-6" x-data="{ editModal: false, editCust: {} }">
-    <!-- Form Tambah Member -->
     <section class="rounded-2xl bg-white dark:bg-ocean-900 border border-slate-200/80 dark:border-ocean-700 p-6 shadow-sm space-y-4">
         <div>
             <h2 class="text-base font-extrabold">Daftarkan Member Pelanggan Baru</h2>
@@ -22,7 +21,6 @@
         </form>
     </section>
 
-    <!-- Daftar Member -->
     <section class="rounded-2xl bg-white dark:bg-ocean-900 border border-slate-200/80 dark:border-ocean-700 shadow-sm overflow-hidden">
         <div class="p-5 border-b border-slate-100 dark:border-ocean-800">
             <h2 class="text-base font-extrabold">Daftar Member Pelanggan (<?= count($customers) ?>)</h2>
@@ -72,7 +70,6 @@
         </div>
     </section>
 
-    <!-- Modal Edit Pelanggan -->
     <div x-show="editModal" x-cloak class="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4">
         <div @click.outside="editModal = false" class="w-full max-w-md rounded-2xl bg-white dark:bg-ocean-900 border border-slate-200 dark:border-ocean-700 p-6 shadow-2xl space-y-4">
             <div class="flex items-center justify-between">

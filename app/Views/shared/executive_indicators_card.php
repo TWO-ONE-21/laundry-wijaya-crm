@@ -17,7 +17,6 @@ $idleDays    = (int) ($indicators['inactive_days'] ?? 30);
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <!-- 1. Pelanggan Baru Bulan Ini & 2. Pelanggan Paling Aktif -->
         <article class="rounded-2xl bg-white dark:bg-ocean-900 border border-slate-200/80 dark:border-ocean-700 p-5 shadow-sm space-y-3">
             <div class="flex items-center justify-between gap-2">
                 <h4 class="text-sm font-extrabold flex items-center gap-2">
@@ -58,7 +57,6 @@ $idleDays    = (int) ($indicators['inactive_days'] ?? 30);
             </div>
         </article>
 
-        <!-- 3. Layanan Paling Laku & 4. Pelanggan Sudah Lama Tidak Belanja (>=30 Hari) -->
         <article class="rounded-2xl bg-white dark:bg-ocean-900 border border-slate-200/80 dark:border-ocean-700 p-5 shadow-sm space-y-3">
             <h4 class="text-sm font-extrabold flex items-center gap-2">
                 <i class="bi bi-fire text-rose-500"></i>

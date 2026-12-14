@@ -36,7 +36,6 @@ class LaundryWijayaSeeder extends Seeder
         }
         $db->query('SET FOREIGN_KEY_CHECKS=1');
 
-        // 1. Store Profile (Laundry Wijaya — Owner Saskia)
         $db->table('store_profiles')->insert([
             'store_name'       => 'Laundry Wijaya',
             'owner_name'       => 'Saskia',
@@ -79,7 +78,6 @@ class LaundryWijayaSeeder extends Seeder
             'updated_at'   => $now,
         ]);
 
-        // 2. Users (Owner, Admin, CS/Sales, and 12 Customers across 5 RFM Segments)
         $ownerPass = password_hash('owner123', PASSWORD_DEFAULT);
         $adminPass = password_hash('admin123', PASSWORD_DEFAULT);
         $csPass    = password_hash('cs123', PASSWORD_DEFAULT);
@@ -91,32 +89,24 @@ class LaundryWijayaSeeder extends Seeder
         $users = [
             ['username' => 'owner',  'name' => 'Saskia (Owner)',    'email' => 'owner@laundrywijaya.com',  'phone' => '083159253106', 'address' => 'Jl. Lintas Simpang Desa Gajah',         'birth_date' => '1995-04-12', 'password_hash' => $ownerPass, 'role' => 'owner',    'loyalty_points' => 0,  'customer_category' => 'VIP',   'pipeline_stage' => 'loyal',     'pipeline_notes' => 'Pemilik Outlet',                          'created_at' => $joinedAt,  'updated_at' => $now],
             ['username' => 'admin',  'name' => 'Admin Kasir Wijaya','email' => 'admin@laundrywijaya.com',  'phone' => '085270003150', 'address' => 'Jl. Lintas Simpang Desa Gajah',         'birth_date' => '1998-08-19', 'password_hash' => $adminPass, 'role' => 'admin',    'loyalty_points' => 0,  'customer_category' => 'Loyal', 'pipeline_stage' => 'loyal',     'pipeline_notes' => 'Admin Kasir Outlet',                      'created_at' => $joinedAt,  'updated_at' => $now],
-            // Champions / VIP (3) — id 3..5
             ['username' => 'dinda',  'name' => 'Dinda Ashary',      'email' => 'dinda@gmail.com',          'phone' => '085277889901', 'address' => 'Simpang Desa Gajah Dusun II',           'birth_date' => $todayBday,   'password_hash' => $userPass,  'role' => 'customer', 'loyalty_points' => 38, 'customer_category' => 'VIP',   'pipeline_stage' => 'loyal',     'pipeline_notes' => 'Member VIP rutin seminggu 2x',            'created_at' => $joinedAt,  'updated_at' => $now],
             ['username' => 'rina',   'name' => 'Rina Amelia',       'email' => 'rina@gmail.com',           'phone' => '081264001122', 'address' => 'Desa Gajah, Kec. Meranti',              'birth_date' => '1997-05-20', 'password_hash' => $userPass,  'role' => 'customer', 'loyalty_points' => 32, 'customer_category' => 'VIP',   'pipeline_stage' => 'loyal',     'pipeline_notes' => 'Langganan paket keluarga',                'created_at' => $joinedAt,  'updated_at' => $now],
             ['username' => 'putri',  'name' => 'Putri Ayu Lestari', 'email' => 'putri@gmail.com',          'phone' => '081377881122', 'address' => 'Perumahan Graha Simpang Gajah',         'birth_date' => '1996-11-08', 'password_hash' => $userPass,  'role' => 'customer', 'loyalty_points' => 31, 'customer_category' => 'VIP',   'pipeline_stage' => 'loyal',     'pipeline_notes' => 'Prioritas express & treatment anti noda', 'created_at' => $joinedAt,  'updated_at' => $now],
-            // Loyal (3) — id 6..8
             ['username' => 'rafi',   'name' => 'Rafi Hidayat',      'email' => 'rafi@gmail.com',           'phone' => '082166778899', 'address' => 'Kos Mahasiswa Jl. Lintas Desa Gajah',   'birth_date' => '2001-03-14', 'password_hash' => $userPass,  'role' => 'customer', 'loyalty_points' => 19, 'customer_category' => 'Loyal', 'pipeline_stage' => 'loyal',     'pipeline_notes' => 'Paket Anak Kos 5 Kg aktif',               'created_at' => $joinedAt,  'updated_at' => $now],
             ['username' => 'budi',   'name' => 'Budi Santoso',      'email' => 'budi@gmail.com',           'phone' => '085360112233', 'address' => 'Air Batu, Kab. Asahan',                 'birth_date' => '1994-07-02', 'password_hash' => $userPass,  'role' => 'customer', 'loyalty_points' => 21, 'customer_category' => 'Loyal', 'pipeline_stage' => 'loyal',     'pipeline_notes' => 'Repeat order stabil',                     'created_at' => $joinedAt,  'updated_at' => $now],
             ['username' => 'fajar',  'name' => 'Fajar Pratama',     'email' => 'fajar@gmail.com',          'phone' => '081275889911', 'address' => 'Kisaran Timur, Kab. Asahan',            'birth_date' => '2000-09-25', 'password_hash' => $userPass,  'role' => 'customer', 'loyalty_points' => 17, 'customer_category' => 'Loyal', 'pipeline_stage' => 'deal',      'pipeline_notes' => 'Sudah deal langganan bulanan',            'created_at' => $joinedAt,  'updated_at' => $now],
-            // Potential Loyalist / Baru bulan ini (2) — id 9..10
             ['username' => 'sari',   'name' => 'Sari Dewi',         'email' => 'sari@gmail.com',           'phone' => '082277445566', 'address' => 'Sei Dadap, Kab. Asahan',                'birth_date' => '2002-01-17', 'password_hash' => $userPass,  'role' => 'customer', 'loyalty_points' => 9,  'customer_category' => 'Baru',  'pipeline_stage' => 'deal',      'pipeline_notes' => 'Order kedua baru selesai',                'created_at' => $thisMonth, 'updated_at' => $now],
             ['username' => 'indah',  'name' => 'Indah Permata',     'email' => 'indah@gmail.com',          'phone' => '081376554422', 'address' => 'Simpang Empat, Kab. Asahan',            'birth_date' => '2001-06-30', 'password_hash' => $userPass,  'role' => 'customer', 'loyalty_points' => 10, 'customer_category' => 'Baru',  'pipeline_stage' => 'negosiasi', 'pipeline_notes' => 'Tertarik Paket Keluarga 10 Kg',           'created_at' => $thisMonth, 'updated_at' => $now],
-            // At Risk (2) — id 11..12
             ['username' => 'nadia',  'name' => 'Nadia Khairani',    'email' => 'nadia@gmail.com',          'phone' => '085261223344', 'address' => 'Pulau Rakyat, Kab. Asahan',             'birth_date' => '1998-10-05', 'password_hash' => $userPass,  'role' => 'customer', 'loyalty_points' => 5,  'customer_category' => 'Baru',  'pipeline_stage' => 'negosiasi', 'pipeline_notes' => 'Perlu follow-up voucher WINBACK15',       'created_at' => $joinedAt,  'updated_at' => $now],
             ['username' => 'dimas',  'name' => 'Dimas Saputra',     'email' => 'dimas@gmail.com',          'phone' => '081396554433', 'address' => 'Rawang Panca Arga, Asahan',             'birth_date' => '1999-02-11', 'password_hash' => $userPass,  'role' => 'customer', 'loyalty_points' => 5,  'customer_category' => 'Baru',  'pipeline_stage' => 'prospek',   'pipeline_notes' => 'Tanya harga jas & karpet',                'created_at' => $joinedAt,  'updated_at' => $now],
-            // Lost / Hibernating (2) — id 13..14
             ['username' => 'wulan',  'name' => 'Wulan Safitri',     'email' => 'wulan@gmail.com',          'phone' => '082163445511', 'address' => 'Meranti, Kab. Asahan',                  'birth_date' => '2003-07-21', 'password_hash' => $userPass,  'role' => 'customer', 'loyalty_points' => 2,  'customer_category' => 'Baru',  'pipeline_stage' => 'prospek',   'pipeline_notes' => 'Sudah >90 hari tidak mencuci',            'created_at' => $joinedAt,  'updated_at' => $now],
             ['username' => 'hendri', 'name' => 'Hendri Gunawan',    'email' => 'hendri@gmail.com',         'phone' => '085270998877', 'address' => 'Kisaran Barat, Kab. Asahan',            'birth_date' => '1995-12-01', 'password_hash' => $userPass,  'role' => 'customer', 'loyalty_points' => 2,  'customer_category' => 'Baru',  'pipeline_stage' => 'prospek',   'pipeline_notes' => 'Target reaktivasi promo umum',            'created_at' => $joinedAt,  'updated_at' => $now],
-            // CS / Sales Staff (15 & 16)
             ['username' => 'cs',      'name' => 'Maya CS & Sales', 'email' => 'cs@laundrywijaya.com',      'phone' => '083159253199', 'address' => 'Jl. Lintas Simpang Desa Gajah', 'birth_date' => '2000-05-15', 'password_hash' => $csPass, 'role' => 'cs', 'loyalty_points' => 0, 'customer_category' => 'Loyal', 'pipeline_stage' => 'loyal', 'pipeline_notes' => 'CS & Sales Aktif',            'created_at' => $joinedAt, 'updated_at' => $now],
             ['username' => 'cs_rani', 'name' => 'Rani Wijaya (CS)', 'email' => 'rani.cs@laundrywijaya.com', 'phone' => '083159253188', 'address' => 'Jl. Lintas Simpang Desa Gajah', 'birth_date' => '2001-09-10', 'password_hash' => $csPass, 'role' => 'cs', 'loyalty_points' => 0, 'customer_category' => 'Baru',  'pipeline_stage' => 'loyal', 'pipeline_notes' => 'Petugas CS layanan pelanggan', 'created_at' => $joinedAt, 'updated_at' => $now],
         ];
         $db->table('users')->insertBatch($users);
 
-        // 3. Services (18 layanan khas Laundry Wijaya sesuai spanduk + dokumentasi)
         $services = [
-            // Kiloan
             ['name' => 'Cuci Saja (Reguler)',               'category' => 'kiloan',      'unit_label' => 'kg',  'min_qty' => '1.00',  'estimated_duration' => '1 Hari',   'description' => 'Pencucian bersih higienis 1 mesin 1 pelanggan dengan Liquid Detergent. Cocok untuk pakaian harian.',                'price' => 5000,  'daily_quota' => 150, 'image_path' => 'assets/images/docs/outlet-depan.jpg',            'allow_fragrance_choice' => 1, 'is_available' => 1],
             ['name' => 'Cuci Kering (Reguler)',             'category' => 'kiloan',      'unit_label' => 'kg',  'min_qty' => '1.00',  'estimated_duration' => '1-2 Hari', 'description' => 'Cuci bersih plus pengeringan mesin tuntas tanpa bau apek.',                                                       'price' => 6000,  'daily_quota' => 150, 'image_path' => 'assets/images/docs/bahan-liquid-1.jpg',          'allow_fragrance_choice' => 1, 'is_available' => 1],
             ['name' => 'Cuci + Lipat Reguler',              'category' => 'kiloan',      'unit_label' => 'kg',  'min_qty' => '1.00',  'estimated_duration' => '3 Hari',   'description' => 'Layanan favorit harian: cuci bersih, kering, wangi parfum laundry, lipat rapi dan dikemas per nama.',            'price' => 6000,  'daily_quota' => 180, 'image_path' => 'assets/images/docs/hasil-rapi-1.jpg',            'allow_fragrance_choice' => 1, 'is_available' => 1],
@@ -124,18 +114,15 @@ class LaundryWijayaSeeder extends Seeder
             ['name' => 'Setrika Saja (Reguler)',            'category' => 'kiloan',      'unit_label' => 'kg',  'min_qty' => '1.00',  'estimated_duration' => '2 Hari',   'description' => 'Jasa setrika uap licin dan semprot pewangi laundry tahan lama agar pakaian siap pakai.',                        'price' => 5000,  'daily_quota' => 120, 'image_path' => 'assets/images/docs/parfum-reverie-night.jpg',    'allow_fragrance_choice' => 1, 'is_available' => 1],
             ['name' => 'Baju Putih (Cuci + Lipat)',         'category' => 'kiloan',      'unit_label' => 'kg',  'min_qty' => '1.00',  'estimated_duration' => '3 Hari',   'description' => 'Perawatan khusus pakaian putih dengan tambahan Alkalite pembersih noda agar tetap cerah cemerlang.',             'price' => 8000,  'daily_quota' => 80,  'image_path' => 'assets/images/docs/bahan-alkalite-1.jpg',        'allow_fragrance_choice' => 1, 'is_available' => 1],
             ['name' => 'Baju Putih (Cuci + Setrika)',       'category' => 'kiloan',      'unit_label' => 'kg',  'min_qty' => '1.00',  'estimated_duration' => '3 Hari',   'description' => 'Cuci khusus baju putih anti kusam dengan Alkalite ditambah setrika licin dan parfum tahan lama.',                 'price' => 10000, 'daily_quota' => 80,  'image_path' => 'assets/images/docs/bahan-alkalite-2.jpg',        'allow_fragrance_choice' => 1, 'is_available' => 1],
-            // Express & Kilat (Kartu Ilustrasi Khusus)
             ['name' => 'Cuci + Lipat Express (1 Hari)',     'category' => 'express',     'unit_label' => 'kg',  'min_qty' => '1.00',  'estimated_duration' => '1 Hari',   'description' => 'Proses prioritas selesai 24 jam. Bersih, wangi, terlipat rapi.',                                               'price' => 7000,  'daily_quota' => 100, 'image_path' => 'uploads/services/lw-express-lipat.svg',  'allow_fragrance_choice' => 1, 'is_available' => 1],
             ['name' => 'Cuci + Gosok Express (1 Hari)',     'category' => 'express',     'unit_label' => 'kg',  'min_qty' => '1.00',  'estimated_duration' => '1 Hari',   'description' => 'Cuci komplit + setrika prioritas selesai dalam 1 hari kerja.',                                                  'price' => 9000,  'daily_quota' => 100, 'image_path' => 'uploads/services/lw-express-gosok.svg',  'allow_fragrance_choice' => 1, 'is_available' => 1],
             ['name' => 'Cuci + Lipat Kilat 6 Jam',          'category' => 'express',     'unit_label' => 'kg',  'min_qty' => '3.00',  'estimated_duration' => '6 Jam',    'description' => 'Layanan super cepat selesai dalam 6 jam (minimal order 3 kg sesuai ketentuan Laundry Wijaya).',                  'price' => 8000,  'daily_quota' => 60,  'image_path' => 'uploads/services/lw-kilat-lipat.svg',    'allow_fragrance_choice' => 1, 'is_available' => 1],
             ['name' => 'Cuci + Gosok Kilat 6 Jam',          'category' => 'express',     'unit_label' => 'kg',  'min_qty' => '3.00',  'estimated_duration' => '6 Jam',    'description' => 'Cuci bersih, kering, setrika rapi, dan wangi siap pakai dalam 6 jam (minimal 3 kg).',                           'price' => 11000, 'daily_quota' => 60,  'image_path' => 'uploads/services/lw-kilat-gosok.svg',    'allow_fragrance_choice' => 1, 'is_available' => 1],
-            // Satuan (Kartu Ilustrasi Khusus)
             ['name' => 'Jas Sepasang (Satuan)',             'category' => 'satuan',      'unit_label' => 'pcs', 'min_qty' => '1.00',  'estimated_duration' => '3 Hari',   'description' => 'Perawatan lembut jas dan celana bahan tanpa merusak struktur kain.',                                             'price' => 25000, 'daily_quota' => 40,  'image_path' => 'uploads/services/lw-jas.svg',            'allow_fragrance_choice' => 1, 'is_available' => 1],
             ['name' => 'Kebaya / Songket (Satuan)',         'category' => 'satuan',      'unit_label' => 'pcs', 'min_qty' => '1.00',  'estimated_duration' => '3 Hari',   'description' => 'Pencucian khusus busana payet, kebaya, dan songket agar motif tetap awet.',                                    'price' => 10000, 'daily_quota' => 50,  'image_path' => 'uploads/services/lw-kebaya.svg',         'allow_fragrance_choice' => 1, 'is_available' => 1],
             ['name' => 'Selimut Sedang / Besar',            'category' => 'satuan',      'unit_label' => 'pcs', 'min_qty' => '1.00',  'estimated_duration' => '3 Hari',   'description' => 'Pencucian menyeluruh selimut ukuran sedang hingga besar bebas tungau dan harum segar.',                          'price' => 15000, 'daily_quota' => 50,  'image_path' => 'uploads/services/lw-selimut.svg',        'allow_fragrance_choice' => 1, 'is_available' => 1],
             ['name' => 'Bed Cover Besar',                   'category' => 'satuan',      'unit_label' => 'pcs', 'min_qty' => '1.00',  'estimated_duration' => '3 Hari',   'description' => 'Cuci & pengeringan maksimal untuk bed cover ukuran besar agar tetap mengembang dan lembut.',                     'price' => 25000, 'daily_quota' => 35,  'image_path' => 'uploads/services/lw-bedcover.svg',       'allow_fragrance_choice' => 1, 'is_available' => 1],
             ['name' => 'Sprei Cuci + Gosok 1 Set',          'category' => 'satuan',      'unit_label' => 'pcs', 'min_qty' => '1.00',  'estimated_duration' => '2-3 Hari', 'description' => 'Cuci bersih dan setrika sprei beserta sarung bantal & guling.',                                                  'price' => 10000, 'daily_quota' => 60,  'image_path' => 'uploads/services/lw-sprei.svg',          'allow_fragrance_choice' => 1, 'is_available' => 1],
-            // Paket Hemat (Kartu Ilustrasi Khusus)
             ['name' => 'Paket Anak Kos 5 Kg (Cuci+Gosok)',  'category' => 'paket_hemat', 'unit_label' => 'kg',  'min_qty' => '5.00',  'estimated_duration' => '2 Hari',   'description' => 'Tarif spesial Rp 6.500/kg untuk cucian mingguan minimal 5 kg. Sudah termasuk setrika & parfum pilihan.',          'price' => 6500,  'daily_quota' => 120, 'image_path' => 'uploads/services/lw-paket-kos.svg',      'allow_fragrance_choice' => 1, 'is_available' => 1],
             ['name' => 'Paket Keluarga 10 Kg + Alkalite',   'category' => 'paket_hemat', 'unit_label' => 'kg',  'min_qty' => '10.00', 'estimated_duration' => '2 Hari',   'description' => 'Tarif ekonomis keluarga minimal 10 kg dengan bonus pembersih noda Alkalite untuk pakaian anak & kerja.',        'price' => 6200,  'daily_quota' => 100, 'image_path' => 'uploads/services/lw-paket-keluarga.svg', 'allow_fragrance_choice' => 1, 'is_available' => 1],
         ];
@@ -146,7 +133,6 @@ class LaundryWijayaSeeder extends Seeder
         unset($srv);
         $db->table('services')->insertBatch($services);
 
-        // 4. Promotions (All RFM Segments + Non-Member)
         $startPromo = date('Y-m-d', strtotime('-45 days'));
         $endPromo   = date('Y-m-d', strtotime('+90 days'));
         $db->table('promotions')->insertBatch([
@@ -158,7 +144,6 @@ class LaundryWijayaSeeder extends Seeder
             ['code' => 'NONMEMBER3K', 'title' => 'Voucher Hemat Pelanggan Baru Rp 3K',    'description' => 'Potongan perkenalan Rp 3.000 untuk transaksi pertama atau pemesanan langsung di outlet.', 'discount_type' => 'fixed',   'discount_value' => 3000, 'min_purchase' => 15000, 'target_segment' => 'non_member', 'start_date' => $startPromo, 'end_date' => $endPromo, 'is_active' => 1, 'created_at' => $now, 'updated_at' => $now],
         ]);
 
-        // 5. Sales Targets (6 Months)
         $targets = [110000, 420000, 410000, 435000, 440000, 465000];
         for ($i = 5; $i >= 0; $i--) {
             $ts = strtotime(date('Y-m-01') . " -{$i} months");
@@ -171,23 +156,17 @@ class LaundryWijayaSeeder extends Seeder
             ]);
         }
 
-        // 6. Historical Completed Orders (~82 transaksi) + 5 Active Demo Orders
         $customerSchedules = [
-            // Champions
             ['user_id' => 3,  'name' => 'Dinda Ashary',      'addr' => 'Simpang Desa Gajah Dusun II',         'days' => [145, 130, 115, 100, 85, 70, 52, 35, 20, 10, 4], 'service' => 4, 'qty' => 4.0, 'price' => 7000, 'promo' => 1],
             ['user_id' => 4,  'name' => 'Rina Amelia',       'addr' => 'Desa Gajah, Kec. Meranti',            'days' => [140, 122, 105, 88, 72, 55, 38, 22, 11, 5],     'service' => 4, 'qty' => 4.0, 'price' => 7000, 'promo' => 1],
             ['user_id' => 5,  'name' => 'Putri Ayu Lestari', 'addr' => 'Perumahan Graha Simpang Gajah',       'days' => [138, 120, 102, 84, 68, 50, 32, 18, 9, 3],      'service' => 9, 'qty' => 3.5, 'price' => 9000, 'promo' => 1],
-            // Loyal
             ['user_id' => 6,  'name' => 'Rafi Hidayat',      'addr' => 'Kos Mahasiswa Jl. Lintas Desa Gajah', 'days' => [132, 108, 82, 56, 30, 10],                      'service' => 17, 'qty' => 5.0, 'price' => 6500, 'promo' => 2],
             ['user_id' => 7,  'name' => 'Budi Santoso',      'addr' => 'Air Batu, Kab. Asahan',               'days' => [135, 112, 88, 64, 40, 16, 8],                   'service' => 4,  'qty' => 4.0, 'price' => 7000, 'promo' => 2],
             ['user_id' => 8,  'name' => 'Fajar Pratama',     'addr' => 'Kisaran Timur, Kab. Asahan',          'days' => [128, 102, 76, 50, 26, 12],                      'service' => 3,  'qty' => 4.5, 'price' => 6000, 'promo' => 2],
-            // Potential
             ['user_id' => 9,  'name' => 'Sari Dewi',         'addr' => 'Sei Dadap, Kab. Asahan',              'days' => [88, 22],                                        'service' => 4,  'qty' => 4.0, 'price' => 7000, 'promo' => 3],
             ['user_id' => 10, 'name' => 'Indah Permata',     'addr' => 'Simpang Empat, Kab. Asahan',          'days' => [92, 52, 20],                                    'service' => 8,  'qty' => 3.5, 'price' => 7000, 'promo' => 3],
-            // At Risk
             ['user_id' => 11, 'name' => 'Nadia Khairani',    'addr' => 'Pulau Rakyat, Kab. Asahan',           'days' => [110, 42],                                       'service' => 14, 'qty' => 2.0, 'price' => 15000, 'promo' => 5],
             ['user_id' => 12, 'name' => 'Dimas Saputra',     'addr' => 'Rawang Panca Arga, Asahan',           'days' => [118, 48],                                       'service' => 12, 'qty' => 1.0, 'price' => 25000, 'promo' => 5],
-            // Lost
             ['user_id' => 13, 'name' => 'Wulan Safitri',     'addr' => 'Meranti, Kab. Asahan',                'days' => [90],                                            'service' => 3,  'qty' => 3.0, 'price' => 6000, 'promo' => null],
             ['user_id' => 14, 'name' => 'Hendri Gunawan',    'addr' => 'Kisaran Barat, Kab. Asahan',          'days' => [98],                                            'service' => 4,  'qty' => 3.0, 'price' => 7000, 'promo' => null],
         ];
@@ -262,7 +241,6 @@ class LaundryWijayaSeeder extends Seeder
             }
         }
 
-        // Walk-in Kasir POS history across 6 months (18 orders)
         $walkInDays  = [150, 135, 120, 105, 92, 78, 65, 50, 38, 25, 18, 12, 9, 6, 5, 4, 2, 1];
         $walkInNames = ['Ibu Yanti', 'Pak Hendra', 'Kak Rizky', 'Ibu Marlina', 'Bang Andre', 'Kak Sinta', 'Pak Darmawan', 'Ibu Ratna', 'Kak Yoga', 'Ibu Nurul', 'Pak Ilham', 'Kak Melati', 'Ibu Kartika', 'Bang Feri', 'Kak Nia', 'Pak Syahrul', 'Ibu Halimah', 'Kak Bagus'];
         foreach ($walkInDays as $wIdx => $daysAgo) {
@@ -306,9 +284,7 @@ class LaundryWijayaSeeder extends Seeder
             $seq++;
         }
 
-        // 5 Active Demo Orders showcasing every stage & payment verification flow
         $activeOrders = [
-            // Dinda: ready_for_pickup -> ready to test "Pesanan Diterima" button
             [
                 'user_id' => 3, 'customer_name' => 'Dinda Ashary', 'channel' => 'online', 'fulfillment' => 'pickup',
                 'courier' => null, 'ship_cost' => 0, 'addr' => 'Ambil langsung di Outlet Laundry Wijaya',
@@ -316,7 +292,6 @@ class LaundryWijayaSeeder extends Seeder
                 'status' => 'ready_for_pickup', 'note' => 'Pakaian sudah selesai disetrika, wangi Reverie Night Lady, dan siap diambil.',
                 'service_id' => 4, 'qty' => '4.00', 'unit' => 'kg', 'price' => 7000, 'hours_ago' => 14,
             ],
-            // Rina: delivering
             [
                 'user_id' => 4, 'customer_name' => 'Rina Amelia', 'channel' => 'online', 'fulfillment' => 'delivery',
                 'courier' => 'Kurir Jemput-Antar Desa Gajah', 'ship_cost' => 5000, 'addr' => 'Desa Gajah, Kec. Meranti',
@@ -324,7 +299,6 @@ class LaundryWijayaSeeder extends Seeder
                 'status' => 'delivering', 'note' => 'Kurir sedang mengantar cucian rapi ke alamat Desa Gajah.',
                 'service_id' => 9, 'qty' => '3.00', 'unit' => 'kg', 'price' => 9000, 'hours_ago' => 10,
             ],
-            // Rafi: pending Transfer WITH uploaded payment proof -> ready for Admin Lightbox verification
             [
                 'user_id' => 6, 'customer_name' => 'Rafi Hidayat', 'channel' => 'online', 'fulfillment' => 'pickup',
                 'courier' => null, 'ship_cost' => 0, 'addr' => 'Ambil langsung di Outlet Laundry Wijaya',
@@ -332,7 +306,6 @@ class LaundryWijayaSeeder extends Seeder
                 'status' => 'pending', 'note' => 'Bukti transfer ke Bank BCA telah diunggah, menunggu verifikasi Admin.',
                 'service_id' => 17, 'qty' => '5.00', 'unit' => 'kg', 'price' => 6500, 'hours_ago' => 2,
             ],
-            // Sari: washing
             [
                 'user_id' => 9, 'customer_name' => 'Sari Dewi', 'channel' => 'online', 'fulfillment' => 'delivery',
                 'courier' => 'Kurir Jemput-Antar Desa Gajah', 'ship_cost' => 5000, 'addr' => 'Sei Dadap, Kab. Asahan',
@@ -340,7 +313,6 @@ class LaundryWijayaSeeder extends Seeder
                 'status' => 'washing', 'note' => 'Pembayaran terverifikasi. Pakaian sedang dalam proses pencucian (1 Mesin 1 Pelanggan).',
                 'service_id' => 4, 'qty' => '4.00', 'unit' => 'kg', 'price' => 7000, 'hours_ago' => 5,
             ],
-            // Putri: ironing
             [
                 'user_id' => 5, 'customer_name' => 'Putri Ayu Lestari', 'channel' => 'online', 'fulfillment' => 'pickup',
                 'courier' => null, 'ship_cost' => 0, 'addr' => 'Ambil langsung di Outlet Laundry Wijaya',
@@ -396,7 +368,6 @@ class LaundryWijayaSeeder extends Seeder
             $seq++;
         }
 
-        // 7. Sample Order Ratings + Admin/Owner Replies
         $db->table('order_ratings')->insertBatch([
             ['order_id' => 11, 'user_id' => 3, 'rating' => 5, 'review_text' => 'Cucian bersih banget, wangi Reverie Night Lady tahan seharian, lipatan rapi dan tidak pernah tertukar!', 'admin_reply' => 'Terima kasih Kak Dinda! Ditunggu order berikutnya di Laundry Wijaya.', 'replied_by' => 1, 'replied_role' => 'owner', 'replied_at' => $now, 'created_at' => date('Y-m-d H:i:s', strtotime('-3 days'))],
             ['order_id' => 21, 'user_id' => 4, 'rating' => 5, 'review_text' => 'Pelayanan cepat, kemarin pakai yang express 1 hari langsung selesai tepat waktu.',                          'admin_reply' => 'Siap Kak Rina, terima kasih sudah mempercayakan cuciannya kepada kami.',  'replied_by' => 2, 'replied_role' => 'admin', 'replied_at' => $now, 'created_at' => date('Y-m-d H:i:s', strtotime('-4 days'))],
@@ -404,10 +375,9 @@ class LaundryWijayaSeeder extends Seeder
             ['order_id' => 37, 'user_id' => 6, 'rating' => 4, 'review_text' => 'Paket anak kos 5 kg sangat hemat dan wanginya enak. Tinggal klik pesan dari web.',                        'admin_reply' => null, 'replied_by' => null, 'replied_role' => null, 'replied_at' => null, 'created_at' => date('Y-m-d H:i:s', strtotime('-6 days'))],
         ]);
 
-        // 8. Sample Abandoned Carts (Customer Carts for CRM Monitoring)
         $db->table('customer_carts')->insertBatch([
             [
-                'user_id'    => 9, // Sari
+                'user_id'    => 9,
                 'cart_json'  => json_encode([[
                     'key'        => md5('4|Reverie Stronger'),
                     'service_id' => 4,
@@ -424,7 +394,7 @@ class LaundryWijayaSeeder extends Seeder
                 'updated_at' => date('Y-m-d H:i:s', strtotime('-35 minutes')),
             ],
             [
-                'user_id'    => 11, // Nadia (At Risk)
+                'user_id'    => 11,
                 'cart_json'  => json_encode([[
                     'key'        => md5('15|Superzet Magic-Acha'),
                     'service_id' => 15,
@@ -442,7 +412,6 @@ class LaundryWijayaSeeder extends Seeder
             ],
         ]);
 
-        // 9. Sample Real-Time Notifications
         $db->table('notifications')->insertBatch([
             ['user_id' => null, 'recipient_role' => 'admin',    'title' => 'Bukti Transfer Masuk', 'message' => 'Rafi Hidayat mengunggah bukti transfer BCA Rp 32.500.',                     'link_url' => 'admin/transaksi', 'type' => 'warning', 'is_read' => 0, 'created_at' => date('Y-m-d H:i:s', strtotime('-1 hour'))],
             ['user_id' => null, 'recipient_role' => 'owner',    'title' => 'Bukti Transfer Masuk', 'message' => 'Rafi Hidayat mengunggah bukti transfer BCA Rp 32.500.',                     'link_url' => 'owner/transaksi', 'type' => 'info',    'is_read' => 0, 'created_at' => date('Y-m-d H:i:s', strtotime('-1 hour'))],
@@ -450,7 +419,6 @@ class LaundryWijayaSeeder extends Seeder
             ['user_id' => 3,    'recipient_role' => 'customer', 'title' => 'Cucian Siap Diambil',  'message' => 'Cucian Anda sudah selesai disetrika dan wangi! Silakan ambil di outlet.', 'link_url' => 'user/pesanan',    'type' => 'success', 'is_read' => 0, 'created_at' => date('Y-m-d H:i:s', strtotime('-30 minutes'))],
         ]);
 
-        // 10. Sample Customer Interactions (Poin 2)
         if ($db->tableExists('customer_interactions')) {
             $db->table('customer_interactions')->insertBatch([
                 ['user_id' => 3,  'staff_id' => 15, 'channel' => 'whatsapp',  'interaction_type' => 'janji',     'subject' => 'Janji antar cucian express sore pukul 17.00 WIB', 'notes' => 'Kak Dinda minta parfum Reverie Night Lady ekstra.', 'follow_up_date' => date('Y-m-d H:i:s', strtotime('+3 hours')), 'status' => 'scheduled', 'created_at' => date('Y-m-d H:i:s', strtotime('-4 hours')), 'updated_at' => $now],
@@ -460,13 +428,12 @@ class LaundryWijayaSeeder extends Seeder
             ]);
         }
 
-        // 11. Sample Complaints + Replies (Poin 4, B.2, C.1, C.2)
         if ($db->tableExists('complaints')) {
             $dayCode = date('Ymd');
             $db->table('complaints')->insertBatch([
                 [
                     'ticket_code' => "TKT-{$dayCode}-001",
-                    'user_id'     => 3, // Dinda (VIP) via Portal Web
+                    'user_id'     => 3,
                     'order_id'    => 11,
                     'channel'     => 'web',
                     'category'    => 'Noda / Bau',
@@ -481,7 +448,7 @@ class LaundryWijayaSeeder extends Seeder
                 ],
                 [
                     'ticket_code' => "TKT-{$dayCode}-002",
-                    'user_id'     => 3, // Dinda yang sama melapor via Instagram (Demo B.2 Gabung Lintas Kanal!)
+                    'user_id'     => 3,
                     'order_id'    => 11,
                     'channel'     => 'instagram',
                     'category'    => 'Layanan Kurir',
@@ -496,7 +463,7 @@ class LaundryWijayaSeeder extends Seeder
                 ],
                 [
                     'ticket_code' => "TKT-{$dayCode}-003",
-                    'user_id'     => 6, // Rafi via WhatsApp (Selesai)
+                    'user_id'     => 6,
                     'order_id'    => 37,
                     'channel'     => 'whatsapp',
                     'category'    => 'Pembayaran / Nota',
@@ -518,7 +485,6 @@ class LaundryWijayaSeeder extends Seeder
             ]);
         }
 
-        // 12. Sample Omnichannel Messages (Poin 9)
         if ($db->tableExists('omnichannel_messages')) {
             $db->table('omnichannel_messages')->insertBatch([
                 ['user_id' => 3,    'channel' => 'instagram',    'direction' => 'inbound',  'sender_name' => 'Dinda Ashary',    'sender_contact' => 'dinda@gmail.com',  'subject' => 'Jadwal Antar Treatment',      'message' => 'Kak, kalau sudah bersih boleh diantar pukul 17.00 ya.', 'status' => 'unread',  'replied_by' => null, 'complaint_id' => 2,    'created_at' => date('Y-m-d H:i:s', strtotime('-40 minutes'))],
@@ -529,7 +495,6 @@ class LaundryWijayaSeeder extends Seeder
             ]);
         }
 
-        // 13. Sample Email Logs Outbox (Poin 8 - data historis -3 s/d -5 hari; hari ini tetap fresh untuk demo auto-trigger)
         if ($db->tableExists('email_logs')) {
             $db->table('email_logs')->insertBatch([
                 [
@@ -557,7 +522,6 @@ class LaundryWijayaSeeder extends Seeder
             ]);
         }
 
-        // 14. Sample Activity Logs (Poin 10)
         if ($db->tableExists('activity_logs')) {
             $db->table('activity_logs')->insertBatch([
                 ['user_id' => 1,  'actor_name' => 'Saskia (Owner)',     'actor_role' => 'owner', 'module' => 'auth',      'action' => 'login',         'target_table' => 'users',      'target_id' => 1, 'description' => 'Saskia (Owner) masuk ke dashboard analitik.',                  'ip_address' => '127.0.0.1', 'created_at' => date('Y-m-d H:i:s', strtotime('-5 hours'))],

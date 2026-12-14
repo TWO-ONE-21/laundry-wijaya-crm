@@ -2,7 +2,6 @@
 
 <?= $this->section('content') ?>
 <div class="space-y-6">
-    <!-- Ringkasan Rating -->
     <section class="rounded-2xl bg-white dark:bg-ocean-900 border border-slate-200/80 dark:border-ocean-700 p-6 shadow-sm">
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
             <div class="text-center md:text-left space-y-1">
@@ -40,7 +39,6 @@
         </div>
     </section>
 
-    <!-- Filter -->
     <section class="rounded-2xl bg-white dark:bg-ocean-900 border border-slate-200/80 dark:border-ocean-700 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
         <div class="flex flex-wrap items-center gap-2">
             <a href="<?= site_url($listRoute) ?>"
@@ -62,7 +60,6 @@
         <?php endif; ?>
     </section>
 
-    <!-- Daftar Ulasan -->
     <section class="space-y-4">
         <?php if (empty($reviews)): ?>
             <div class="rounded-2xl bg-white dark:bg-ocean-900 border border-slate-200/80 dark:border-ocean-700 p-10 text-center text-sm text-slate-500">

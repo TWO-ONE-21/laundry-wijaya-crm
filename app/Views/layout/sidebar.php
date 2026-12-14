@@ -14,7 +14,6 @@ $linkClass = static function (string $prefix) use ($uri): string {
 <aside :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'"
        class="fixed inset-y-0 left-0 z-50 w-64 bg-white dark:bg-ocean-900 border-r border-slate-200/80 dark:border-ocean-700 flex flex-col transition-transform duration-200 no-print">
 
-    <!-- Brand -->
     <div class="h-16 px-4 border-b border-slate-200/80 dark:border-ocean-700 flex items-center justify-between gap-2 shrink-0">
         <a href="<?= role_home_url($role) ?>" class="flex items-center gap-3 min-w-0">
             <span class="w-10 h-10 rounded-xl bg-gradient-to-br from-aqua-500 to-mint-500 text-white flex items-center justify-center shrink-0 shadow-lg shadow-aqua-500/25">
@@ -30,7 +29,6 @@ $linkClass = static function (string $prefix) use ($uri): string {
         </button>
     </div>
 
-    <!-- Navigation -->
     <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-1 text-sm font-semibold" aria-label="Navigasi Utama">
         <?php if ($role === 'owner'): ?>
             <div class="px-3 pb-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Ringkasan Bisnis</div>
@@ -109,7 +107,6 @@ $linkClass = static function (string $prefix) use ($uri): string {
         <?php endif; ?>
     </nav>
 
-    <!-- Footer Outlet Info -->
     <div class="p-4 border-t border-slate-200/80 dark:border-ocean-700 text-xs text-slate-500 dark:text-slate-400 space-y-1 shrink-0">
         <div class="font-bold text-slate-700 dark:text-slate-200 truncate"><i class="bi bi-geo-alt-fill text-aqua-500"></i> Simpang Desa Gajah</div>
         <div><i class="bi bi-clock"></i> <?= esc($store['operating_hours']) ?></div>

@@ -30,7 +30,6 @@ $accountUrl = $role === 'customer' ? site_url('user/profil') : site_url('akun');
         <?php endif; ?>
 
         <?php if ($isLoggedIn): ?>
-            <!-- Real-time Notification Bell -->
             <div class="relative">
                 <button type="button" @click="notifOpen = !notifOpen"
                         class="relative p-2.5 rounded-xl bg-ocean-50 dark:bg-ocean-800 border border-slate-200/80 dark:border-ocean-700 text-slate-700 dark:text-slate-200 hover:border-aqua-400 transition">
@@ -70,7 +69,6 @@ $accountUrl = $role === 'customer' ? site_url('user/profil') : site_url('akun');
             </div>
         <?php endif; ?>
 
-        <!-- Theme Toggle -->
         <button type="button" onclick="window.__lwToggleTheme && window.__lwToggleTheme()"
                 title="Ganti Tema Terang / Gelap"
                 aria-label="Ganti Tema Terang / Gelap"

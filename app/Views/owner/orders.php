@@ -18,7 +18,6 @@
      }"
      x-init="setInterval(() => refreshOrders(), 15000)">
 
-    <!-- Filter Toolbar -->
     <section class="rounded-2xl bg-white dark:bg-ocean-900 border border-slate-200/80 dark:border-ocean-700 p-4 shadow-sm">
         <form method="get" action="<?= site_url('owner/transaksi') ?>" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <select name="status" class="px-3 py-2 rounded-xl bg-ocean-50 dark:bg-ocean-800 border border-slate-200 dark:border-ocean-700 text-xs font-bold">
@@ -46,7 +45,6 @@
         </form>
     </section>
 
-    <!-- Tabel Transaksi -->
     <section class="rounded-2xl bg-white dark:bg-ocean-900 border border-slate-200/80 dark:border-ocean-700 shadow-sm overflow-hidden">
         <div class="p-5 border-b border-slate-100 dark:border-ocean-800 flex flex-wrap items-center justify-between gap-2">
             <div>

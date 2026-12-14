@@ -2,14 +2,12 @@
     display: none !important;
 }
 
-/* Prevent status/segment pills from breaking borders across two lines */
 .rounded-full.border {
     display: inline-flex;
     align-items: center;
     white-space: nowrap;
 }
 
-/* Custom Scrollbar */
 ::-webkit-scrollbar {
     width: 6px;
     height: 6px;
@@ -28,7 +26,6 @@
     background: rgba(14, 165, 233, 0.5);
 }
 
-/* Print utilities for Invoices & Sales Reports */
 @media print {
     .no-print {
         display: none !important;

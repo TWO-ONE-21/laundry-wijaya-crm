@@ -9,7 +9,6 @@ $targetPct = $monthTarget > 0 ? min(999, round(($netRev / $monthTarget) * 100, 1
 $printUrl  = site_url('owner/laporan/cetak?start_date=' . urlencode($startDate) . '&end_date=' . urlencode($endDate));
 ?>
 <div class="space-y-6">
-    <!-- Filter Rentang Tanggal & Tombol Cetak -->
     <section class="rounded-2xl bg-white dark:bg-ocean-900 border border-slate-200/80 dark:border-ocean-700 p-5 shadow-sm space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
@@ -37,7 +36,6 @@ $printUrl  = site_url('owner/laporan/cetak?start_date=' . urlencode($startDate) 
         </form>
     </section>
 
-    <!-- Ringkasan Keuangan -->
     <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <article class="rounded-2xl bg-white dark:bg-ocean-900 border border-slate-200/80 dark:border-ocean-700 p-4 shadow-sm">
             <div class="text-xs font-bold text-slate-500">Pendapatan Bersih (Selesai)</div>
@@ -61,7 +59,6 @@ $printUrl  = site_url('owner/laporan/cetak?start_date=' . urlencode($startDate) 
         </article>
     </section>
 
-    <!-- Efektivitas Promo & Segmen RFM -->
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
         <section class="lg:col-span-2 rounded-2xl bg-white dark:bg-ocean-900 border border-slate-200/80 dark:border-ocean-700 p-5 shadow-sm space-y-3">
             <h3 class="text-base font-extrabold">Efektivitas Penggunaan Voucher &amp; Promo</h3>
@@ -103,7 +100,6 @@ $printUrl  = site_url('owner/laporan/cetak?start_date=' . urlencode($startDate) 
         </section>
     </div>
 
-    <!-- Tabel Transaksi Selesai Periode -->
     <section class="rounded-2xl bg-white dark:bg-ocean-900 border border-slate-200/80 dark:border-ocean-700 shadow-sm overflow-hidden">
         <div class="p-5 border-b border-slate-100 dark:border-ocean-800">
             <h3 class="text-base font-extrabold">Rincian Transaksi Selesai (<?= count($rows) ?> Nota)</h3>

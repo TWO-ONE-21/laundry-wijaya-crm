@@ -2,7 +2,6 @@
 
 <?= $this->section('content') ?>
 <div class="space-y-6" x-data="{ replyId: 0, replySender: '', replyChannel: '' }">
-    <!-- Ringkasan Kanal Omnichannel -->
     <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
         <a href="<?= site_url($baseRoute . '/inbox') ?>"
            class="rounded-2xl p-4 border shadow-sm transition <?= ($filters['channel'] ?? '') === '' ? 'bg-ocean-900 text-white border-ocean-700' : 'bg-white dark:bg-ocean-900 border-slate-200/80 dark:border-ocean-700' ?>">
@@ -21,7 +20,6 @@
         <?php endforeach; ?>
     </section>
 
-    <!-- Catat Pesan Masuk dari WA / Instagram / Email ke Dashboard Terpadu -->
     <section class="rounded-2xl bg-white dark:bg-ocean-900 border border-slate-200/80 dark:border-ocean-700 p-6 shadow-sm space-y-4">
         <div>
             <h2 class="text-base font-extrabold">Catat Pesan Masuk Eksternal (WhatsApp / Instagram DM / Email)</h2>
@@ -59,7 +57,6 @@
         </form>
     </section>
 
-    <!-- Daftar Pesan Omnichannel -->
     <section class="rounded-2xl bg-white dark:bg-ocean-900 border border-slate-200/80 dark:border-ocean-700 shadow-sm overflow-hidden">
         <div class="p-5 border-b border-slate-100 dark:border-ocean-800 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
             <div>
@@ -161,7 +158,6 @@
         </div>
     </section>
 
-    <!-- Modal Balas Pesan Omnichannel -->
     <div x-show="replyId > 0" x-cloak class="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4">
         <div @click.outside="replyId = 0" class="w-full max-w-md rounded-2xl bg-white dark:bg-ocean-900 border border-slate-200 dark:border-ocean-700 p-6 shadow-2xl space-y-4">
             <div class="flex items-center justify-between">

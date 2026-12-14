@@ -2,7 +2,6 @@
 
 <?= $this->section('content') ?>
 <div class="space-y-6">
-    <!-- Banner Cadangkan Data Usaha (.SQL) -->
     <section class="rounded-2xl bg-gradient-to-r from-ocean-900 to-ocean-800 text-white p-5 sm:p-6 shadow-sm flex flex-wrap items-center justify-between gap-4">
         <div>
             <div class="inline-flex items-center gap-1.5 text-xs font-extrabold text-aqua-300 mb-1">
@@ -19,7 +18,6 @@
         </a>
     </section>
 
-    <!-- Form Profil Outlet, Rekening Bank, QRIS Statis & Visi/Misi -->
     <section class="rounded-2xl bg-white dark:bg-ocean-900 border border-slate-200/80 dark:border-ocean-700 p-6 shadow-sm space-y-5">
         <div>
             <h2 class="text-base sm:text-lg font-extrabold flex items-center gap-2">
@@ -80,7 +78,6 @@
                 </div>
             </div>
 
-            <!-- Rekening Bank & QRIS Statis -->
             <div class="rounded-xl p-4 bg-ocean-50/70 dark:bg-ocean-800/50 border border-slate-200/80 dark:border-ocean-700 space-y-4">
                 <h3 class="text-sm font-extrabold">Rekening Transfer &amp; Konfigurasi QRIS Statis</h3>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -131,7 +128,6 @@
                 </div>
             </div>
 
-            <!-- Narasi Sejarah, Visi & Misi -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div>
                     <label class="block text-xs font-bold mb-1">Sejarah / Cerita UMKM</label>
@@ -155,7 +151,6 @@
         </form>
     </section>
 
-    <!-- Target Penjualan Bulanan & Konfigurasi Ambang RFM -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <section id="target-section" class="rounded-2xl bg-white dark:bg-ocean-900 border border-slate-200/80 dark:border-ocean-700 p-6 shadow-sm space-y-4">
             <div>
@@ -209,7 +204,6 @@
             </div>
         </section>
 
-        <!-- Pengaturan Ambang Skor RFM -->
         <section id="rfm-config-section" class="rounded-2xl bg-white dark:bg-ocean-900 border border-slate-200/80 dark:border-ocean-700 p-6 shadow-sm space-y-4">
             <div>
                 <h2 class="text-base font-extrabold flex items-center gap-2">

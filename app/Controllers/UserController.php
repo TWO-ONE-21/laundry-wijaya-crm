@@ -77,7 +77,7 @@ class UserController extends BaseController
         if ($service['unit_label'] === 'pcs') {
             $qty = (float) max(1, (int) round($qty));
         } else {
-            $qty = round($qty * 2) / 2; // kelipatan 0.5 kg
+            $qty = round($qty * 2) / 2;
         }
 
         if ((int) $service['allow_fragrance_choice'] !== 1) {
@@ -428,9 +428,6 @@ class UserController extends BaseController
             ->with('success', 'Bukti pembayaran berhasil dikirim! Admin akan segera memverifikasi.');
     }
 
-    /**
-     * @return array{ok: bool, path: ?string, error: ?string}
-     */
     private function saveUploadedPaymentProof(bool $required): array
     {
         $file = $this->request->getFile('payment_proof');
@@ -607,7 +604,6 @@ class UserController extends BaseController
 
         $orderModel->update($id, $updateData);
 
-        // Sinkronisasi poin loyalitas PBL & kategori/pipeline E-CRM
         (new CustomerCrmService())->syncAfterOrderEvent($userId, true);
 
         $notif = new NotificationModel();

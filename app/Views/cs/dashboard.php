@@ -2,7 +2,6 @@
 
 <?= $this->section('content') ?>
 <div class="space-y-6">
-    <!-- Hero Panel CS / Sales -->
     <section class="rounded-2xl bg-gradient-to-br from-ocean-900 via-ocean-800 to-ocean-700 text-white p-6 shadow-md">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
@@ -21,7 +20,6 @@
         </div>
     </section>
 
-    <!-- KPI Ringkas CS / Sales -->
     <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <article class="rounded-2xl bg-white dark:bg-ocean-900 border border-slate-200/80 dark:border-ocean-700 p-5 shadow-sm">
             <div class="flex items-center justify-between text-xs font-bold text-slate-500 dark:text-slate-400">
@@ -60,7 +58,6 @@
         </article>
     </section>
 
-    <!-- Aktivitas CS Terakhir -->
     <section class="rounded-2xl bg-white dark:bg-ocean-900 border border-slate-200/80 dark:border-ocean-700 p-6 shadow-sm space-y-4">
         <div class="flex items-center justify-between">
             <div>

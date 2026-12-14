@@ -2,7 +2,6 @@
 
 <?= $this->section('content') ?>
 <div class="space-y-6">
-    <!-- Header & Pencarian Sales Pipeline -->
     <section class="rounded-2xl bg-gradient-to-br from-ocean-900 via-ocean-800 to-ocean-700 text-white p-6 shadow-md">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
@@ -25,7 +24,6 @@
         </div>
     </section>
 
-    <!-- Board 4 Kolom Sales Pipeline -->
     <section class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 items-start">
         <?php foreach ($columns as $stageKey => $col):
             $meta = $col['meta'];

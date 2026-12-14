@@ -2,7 +2,6 @@
 
 <?= $this->section('content') ?>
 <div class="space-y-6">
-    <!-- Hero Ringkas Laundry Wijaya -->
     <section class="rounded-3xl bg-gradient-to-br from-ocean-950 via-ocean-900 to-ocean-700 text-white p-6 sm:p-8 shadow-xl relative overflow-hidden">
         <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-aqua-500/20 blur-3xl pointer-events-none"></div>
         <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
@@ -49,7 +48,6 @@
                 </div>
             </div>
 
-            <!-- Promo Strip -->
             <?php if (! empty($promos)): ?>
                 <div class="lg:w-80 shrink-0 rounded-2xl bg-ocean-950/70 border border-white/15 p-4 space-y-2.5 backdrop-blur">
                     <div class="text-xs font-extrabold uppercase tracking-wider text-aqua-300 flex items-center gap-1.5">
@@ -77,7 +75,6 @@
     <?php if ($rfm):
         $custCat = $rfm['customer_category'] ?? 'Baru';
     ?>
-        <!-- Personalisasi Pengalaman Pelanggan: Baru vs Loyal vs VIP (Soal B.3) -->
         <section class="rounded-2xl p-4 sm:p-5 border shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4 <?= $custCat === 'VIP'
             ? 'bg-gradient-to-r from-amber-50 via-yellow-50 to-orange-50 dark:from-amber-950/40 dark:via-ocean-900 dark:to-ocean-900 border-amber-300 dark:border-amber-700'
             : ($custCat === 'Loyal'
@@ -113,7 +110,6 @@
         </section>
     <?php endif; ?>
 
-    <!-- Filter & Search -->
     <section class="rounded-2xl bg-white dark:bg-ocean-900 border border-slate-200/80 dark:border-ocean-700 p-4 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div class="flex flex-wrap gap-2">
             <a href="<?= site_url('user/katalog') ?>"
@@ -139,7 +135,6 @@
         </form>
     </section>
 
-    <!-- Grid Layanan -->
     <?php if (empty($services)): ?>
         <section class="rounded-2xl bg-white dark:bg-ocean-900 border border-slate-200/80 dark:border-ocean-700 p-12 text-center space-y-2">
             <i class="bi bi-basket2 text-4xl text-slate-400"></i>

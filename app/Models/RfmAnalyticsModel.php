@@ -202,7 +202,6 @@ class RfmAnalyticsModel
                 continue;
             }
 
-            // Poin PBL dinamis: 1 poin per Rp 10.000 belanja selesai
             $points = max((int) $row['loyalty_points'], (int) floor($monetary / 10000));
             $tier   = self::tierMeta($points);
 
@@ -432,13 +431,6 @@ class RfmAnalyticsModel
         ];
     }
 
-    /**
-     * 4 Indikator Utama Analisis Pelanggan (Poin 5 & Kasus B.1):
-     * 1. Pelanggan baru bulan ini
-     * 2. Pelanggan paling aktif
-     * 3. Layanan/produk paling laku
-     * 4. Pelanggan sudah lama tidak belanja (>= N hari)
-     */
     public function getExecutiveIndicators(int $inactiveDays = 30): array
     {
         $customers  = $this->getCustomerRfmList();

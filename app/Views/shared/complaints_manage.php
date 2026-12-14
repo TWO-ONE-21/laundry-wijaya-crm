@@ -2,7 +2,6 @@
 
 <?= $this->section('content') ?>
 <div class="space-y-6">
-    <!-- Ringkasan Status Tiket -->
     <section class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
         <a href="<?= site_url($baseRoute . '/komplain') ?>"
            class="rounded-2xl p-4 border shadow-sm transition <?= ($filters['status'] ?? '') === '' ? 'bg-ocean-900 text-white border-ocean-700' : 'bg-white dark:bg-ocean-900 border-slate-200/80 dark:border-ocean-700' ?>">
@@ -18,7 +17,6 @@
         <?php endforeach; ?>
     </section>
 
-    <!-- Catat Komplain Lintas Kanal (WA / Instagram / Email -> 1 Profil Pelanggan) -->
     <section class="rounded-2xl bg-white dark:bg-ocean-900 border border-slate-200/80 dark:border-ocean-700 p-6 shadow-sm space-y-4">
         <div>
             <h2 class="text-base font-extrabold">Catat Komplain Lintas Kanal (IG / WhatsApp / Email / Outlet)</h2>
@@ -66,7 +64,6 @@
         </form>
     </section>
 
-    <!-- Daftar Semua Tiket Komplain -->
     <section class="rounded-2xl bg-white dark:bg-ocean-900 border border-slate-200/80 dark:border-ocean-700 shadow-sm overflow-hidden">
         <div class="p-5 border-b border-slate-100 dark:border-ocean-800 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
             <div>

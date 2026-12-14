@@ -39,7 +39,6 @@
       class="grid grid-cols-1 lg:grid-cols-3 gap-6">
     <?= csrf_field() ?>
 
-    <!-- Kiri: Daftar Layanan dengan Tombol +/- Tanpa Ketik -->
     <div class="lg:col-span-2 rounded-2xl bg-white dark:bg-ocean-900 border border-slate-200/80 dark:border-ocean-700 p-5 shadow-sm space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -96,7 +95,6 @@
         </div>
     </div>
 
-    <!-- Kanan: Data Pelanggan, Promo & Simpan Transaksi -->
     <div class="space-y-4">
         <section class="rounded-2xl bg-white dark:bg-ocean-900 border border-slate-200/80 dark:border-ocean-700 p-5 shadow-sm space-y-4 sticky top-20">
             <h2 class="text-base font-extrabold">Detail Transaksi Kasir</h2>

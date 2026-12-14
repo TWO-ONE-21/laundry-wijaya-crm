@@ -2,7 +2,6 @@
 
 <?= $this->section('content') ?>
 <div class="space-y-6" x-data="{ previewOpen: false, previewSubject: '', previewHtml: '' }">
-    <!-- Header & Trigger Manual -->
     <section class="rounded-2xl bg-gradient-to-br from-ocean-900 via-ocean-800 to-ocean-700 text-white p-6 shadow-md">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div>
@@ -28,7 +27,6 @@
         </div>
     </section>
 
-    <!-- 3 Kartu Ringkasan Target Otomatisasi Hari Ini -->
     <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
         <article class="rounded-2xl bg-white dark:bg-ocean-900 border border-slate-200/80 dark:border-ocean-700 p-5 shadow-sm">
             <div class="flex items-center justify-between text-xs font-bold text-slate-500">
@@ -58,7 +56,6 @@
         </article>
     </section>
 
-    <!-- Pengaturan SMTP + Uji Kirim Email -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <section class="rounded-2xl bg-white dark:bg-ocean-900 border border-slate-200/80 dark:border-ocean-700 p-6 shadow-sm space-y-4">
             <div>
@@ -142,7 +139,6 @@
             </form>
         </section>
 
-        <!-- Kirim Email Pengumuman -->
         <section class="rounded-2xl bg-white dark:bg-ocean-900 border border-slate-200/80 dark:border-ocean-700 p-6 shadow-sm space-y-4">
             <div>
                 <h3 class="text-base font-extrabold">Kirim Email Pengumuman / Tes Pengiriman</h3>
@@ -171,7 +167,6 @@
         </section>
     </div>
 
-    <!-- Riwayat Outbox & Log Pengiriman Email -->
     <section class="rounded-2xl bg-white dark:bg-ocean-900 border border-slate-200/80 dark:border-ocean-700 shadow-sm overflow-hidden">
         <div class="p-5 border-b border-slate-100 dark:border-ocean-800 flex flex-wrap items-center justify-between gap-3">
             <div>
@@ -240,7 +235,6 @@
         </div>
     </section>
 
-    <!-- Modal Preview Email HTML -->
     <div x-show="previewOpen" x-cloak class="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4">
         <div @click.outside="previewOpen = false" class="w-full max-w-2xl rounded-2xl bg-white dark:bg-ocean-900 border border-slate-200 dark:border-ocean-700 shadow-2xl overflow-hidden">
             <div class="px-5 py-3.5 bg-ocean-900 text-white flex items-center justify-between gap-2">

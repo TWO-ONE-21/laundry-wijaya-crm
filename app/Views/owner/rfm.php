@@ -2,7 +2,6 @@
 
 <?= $this->section('content') ?>
 <div class="space-y-6">
-    <!-- Penjelasan Metodologi RFM + Aksi Pengaturan -->
     <section class="rounded-2xl bg-white dark:bg-ocean-900 border border-slate-200/80 dark:border-ocean-700 p-6 shadow-sm space-y-4">
         <div class="flex flex-wrap items-start justify-between gap-3">
             <div>
@@ -18,7 +17,6 @@
             </a>
         </div>
 
-        <!-- Ambang Aktif Saat Ini -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs">
             <div class="rounded-xl p-4 bg-ocean-50 dark:bg-ocean-800/70 border border-slate-200/70 dark:border-ocean-700 space-y-2.5">
                 <div class="font-extrabold text-aqua-600 dark:text-aqua-400">R &mdash; Recency (Terakhir Cuci)</div>
@@ -60,7 +58,6 @@
             </div>
         </div>
 
-        <!-- 5 Kartu Filter Segmen RFM + Semua -->
         <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
             <a href="<?= site_url('owner/rfm?segmen=all') ?>"
                class="rounded-xl p-3.5 border text-xs transition flex flex-col justify-between <?= $segmen === 'all' ? 'border-aqua-500 bg-aqua-500/10 ring-1 ring-aqua-500' : 'border-slate-200 dark:border-ocean-700 hover:border-aqua-400' ?>">
@@ -86,7 +83,6 @@
         </div>
     </section>
 
-    <!-- Tabel Matriks RFM Pelanggan -->
     <section class="rounded-2xl bg-white dark:bg-ocean-900 border border-slate-200/80 dark:border-ocean-700 shadow-sm overflow-hidden">
         <div class="p-5 border-b border-slate-100 dark:border-ocean-800 flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -153,7 +149,6 @@
         </div>
     </section>
 
-    <!-- Leaderboard Gamifikasi PBL Lengkap -->
     <section id="leaderboard-section" class="rounded-2xl bg-white dark:bg-ocean-900 border border-slate-200/80 dark:border-ocean-700 shadow-sm overflow-hidden">
         <div class="p-5 border-b border-slate-100 dark:border-ocean-800">
             <h2 class="text-base font-extrabold flex items-center gap-2">

@@ -25,7 +25,6 @@ $routes->group('notif', ['filter' => 'auth'], static function ($routes) {
     $routes->post('baca-semua', 'NotificationController::markAllRead');
 });
 
-// Storefront Publik & Keranjang (Guest + Customer)
 $routes->group('user', ['filter' => 'guest_or_customer'], static function ($routes) {
     $routes->get('katalog', 'UserController::catalog');
     $routes->post('keranjang/tambah', 'UserController::addToCart');
@@ -37,7 +36,6 @@ $routes->group('user', ['filter' => 'guest_or_customer'], static function ($rout
     $routes->get('promo', 'UserController::promos');
 });
 
-// Portal Member (Wajib Login Customer)
 $routes->group('user', ['filter' => ['auth', 'role:customer']], static function ($routes) {
     $routes->get('checkout', 'UserController::checkout');
     $routes->post('checkout/cek-promo', 'UserController::checkPromo');
@@ -61,7 +59,6 @@ $routes->group('user', ['filter' => ['auth', 'role:customer']], static function 
     $routes->post('komplain/balas/(:num)', 'UserController::replyComplaint/$1');
 });
 
-// Panel Admin Operasional & Kasir POS
 $routes->group('admin', ['filter' => ['auth', 'role:admin']], static function ($routes) {
     $routes->get('dashboard', 'AdminController::dashboard');
     $routes->get('dashboard/data', 'AdminController::dashboardData');
@@ -120,7 +117,6 @@ $routes->group('admin', ['filter' => ['auth', 'role:admin']], static function ($
     $routes->get('log-aktivitas', 'AdminController::activityLogs');
 });
 
-// Panel CS / Sales (Multi-User E-CRM)
 $routes->group('cs', ['filter' => ['auth', 'role:cs']], static function ($routes) {
     $routes->get('dashboard', 'CsController::dashboard');
     $routes->get('pelanggan', 'CsController::customers');
@@ -145,7 +141,6 @@ $routes->group('cs', ['filter' => ['auth', 'role:cs']], static function ($routes
     $routes->get('log-aktivitas', 'CsController::activityLogs');
 });
 
-// Panel Analitik Owner, Laporan & Backup DB
 $routes->group('owner', ['filter' => ['auth', 'role:owner']], static function ($routes) {
     $routes->get('dashboard', 'OwnerController::dashboard');
     $routes->get('rfm', 'OwnerController::rfm');

@@ -20,7 +20,6 @@ $replyUrl = $isStaff ? site_url($baseRoute . '/komplain/balas/' . $ticket['id'])
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <!-- Kiri: Detail Tiket & Kontrol Staff -->
         <div class="space-y-5">
             <section class="rounded-2xl bg-white dark:bg-ocean-900 border border-slate-200/80 dark:border-ocean-700 p-5 shadow-sm space-y-2.5 text-xs">
                 <div class="text-sm font-extrabold text-aqua-600 dark:text-aqua-400"><?= esc($ticket['ticket_code']) ?></div>
@@ -55,7 +54,6 @@ $replyUrl = $isStaff ? site_url($baseRoute . '/komplain/balas/' . $ticket['id'])
             </section>
 
             <?php if ($isStaff): ?>
-                <!-- Update Status & Penugasan Staff -->
                 <section class="rounded-2xl bg-white dark:bg-ocean-900 border border-slate-200/80 dark:border-ocean-700 p-5 shadow-sm space-y-3">
                     <h3 class="text-sm font-extrabold">Ubah Status &amp; Penugasan Tiket</h3>
                     <form action="<?= site_url($baseRoute . '/komplain/status/' . $ticket['id']) ?>" method="post" class="space-y-3 text-xs">
@@ -91,7 +89,6 @@ $replyUrl = $isStaff ? site_url($baseRoute . '/komplain/balas/' . $ticket['id'])
                     </form>
                 </section>
 
-                <!-- Gabung Tiket Lintas Kanal milik Pelanggan yang Sama (Soal B.2) -->
                 <?php if (! empty($peerTickets)): ?>
                     <section class="rounded-2xl bg-white dark:bg-ocean-900 border border-slate-200/80 dark:border-ocean-700 p-5 shadow-sm space-y-3">
                         <h3 class="text-sm font-extrabold">Gabung Tiket Pelanggan yang Sama</h3>
@@ -112,7 +109,6 @@ $replyUrl = $isStaff ? site_url($baseRoute . '/komplain/balas/' . $ticket['id'])
             <?php endif; ?>
         </div>
 
-        <!-- Kanan: Thread Balasan & Komunikasi -->
         <div class="lg:col-span-2 rounded-2xl bg-white dark:bg-ocean-900 border border-slate-200/80 dark:border-ocean-700 p-6 shadow-sm flex flex-col justify-between space-y-5">
             <div class="space-y-4">
                 <h3 class="text-base font-extrabold">Percakapan Penanganan Komplain (<?= count($replies) ?> Balasan)</h3>

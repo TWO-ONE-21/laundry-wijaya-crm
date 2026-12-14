@@ -181,7 +181,7 @@ function laundryApp(cfg) {
                     this.notifItems  = Array.isArray(data.items) ? data.items : [];
                 }
             } catch (e) {
-                // Abaikan polling timeout sesaat
+
             }
         },
 

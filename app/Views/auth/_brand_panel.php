@@ -16,7 +16,6 @@
             </p>
         </div>
 
-        <!-- Thumbnail Galeri Nyata Outlet -->
         <div class="rounded-2xl bg-ocean-950/60 border border-white/10 p-3.5 backdrop-blur">
             <div class="flex items-center gap-3">
                 <div class="flex -space-x-2 shrink-0">
