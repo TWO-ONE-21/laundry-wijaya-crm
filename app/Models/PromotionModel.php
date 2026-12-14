@@ -25,7 +25,7 @@ class PromotionModel extends Model
 
     public const SEGMENT_LABELS = [
         'all'        => 'Semua Pelanggan',
-        'non_member' => 'Pelanggan Baru / Tamu Outlet',
+        'non_member' => 'Pelanggan Baru / Outlet',
         'champions'  => 'Champions',
         'loyal'      => 'Loyal Customers',
         'potential'  => 'Potential Loyalist',

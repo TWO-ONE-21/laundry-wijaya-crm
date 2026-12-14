@@ -74,48 +74,49 @@
     <!-- Tabel Promo -->
     <section class="rounded-2xl bg-white dark:bg-ocean-900 border border-slate-200/80 dark:border-ocean-700 shadow-sm overflow-hidden">
         <div class="p-5 border-b border-slate-100 dark:border-ocean-800">
-            <h2 class="text-base font-extrabold">Daftar Voucher &amp; Efektivitas Kampanye</h2>
+            <h2 class="text-base font-extrabold">Daftar Voucher &amp; Promo Aktif</h2>
         </div>
         <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-sm">
                 <thead class="bg-ocean-50 dark:bg-ocean-800/80 text-xs font-extrabold uppercase text-slate-500">
                     <tr>
-                        <th class="px-4 py-3">Kode &amp; Judul</th>
-                        <th class="px-4 py-3">Potongan</th>
-                        <th class="px-4 py-3">Target Segmen</th>
-                        <th class="px-4 py-3">Periode</th>
-                        <th class="px-4 py-3">Pemakaian</th>
-                        <th class="px-4 py-3">Status</th>
-                        <th class="px-4 py-3 text-right">Aksi</th>
+                        <th class="px-4 py-3 whitespace-nowrap">Kode &amp; Judul</th>
+                        <th class="px-4 py-3 whitespace-nowrap">Potongan</th>
+                        <th class="px-4 py-3 whitespace-nowrap">Target Penerima</th>
+                        <th class="px-4 py-3 whitespace-nowrap">Periode</th>
+                        <th class="px-4 py-3 whitespace-nowrap">Pemakaian</th>
+                        <th class="px-4 py-3 whitespace-nowrap">Status</th>
+                        <th class="px-4 py-3 text-right whitespace-nowrap">Aksi</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100 dark:divide-ocean-800">
                     <?php foreach ($promotions as $pr): ?>
                         <tr class="hover:bg-ocean-50/70 dark:hover:bg-ocean-800/40">
-                            <td class="px-4 py-3.5">
+                            <td class="px-4 py-3.5 min-w-[200px]">
                                 <div class="font-extrabold text-aqua-600 dark:text-aqua-400"><?= esc($pr['code']) ?></div>
-                                <div class="text-xs font-bold"><?= esc($pr['title']) ?></div>
+                                <div class="text-xs font-bold leading-snug mt-0.5"><?= esc($pr['title']) ?></div>
                             </td>
-                            <td class="px-4 py-3.5 text-xs">
+                            <td class="px-4 py-3.5 text-xs whitespace-nowrap">
                                 <strong class="text-mint-600 dark:text-mint-400">
                                     <?= $pr['discount_type'] === 'percent' ? $pr['discount_value'] . '%' : rupiah($pr['discount_value']) ?>
                                 </strong>
                                 <div class="text-slate-500">Min. <?= rupiah($pr['min_purchase']) ?></div>
                             </td>
-                            <td class="px-4 py-3.5">
-                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border <?= badge_classes('info') ?>">
+                            <td class="px-4 py-3.5 whitespace-nowrap">
+                                <span class="inline-flex items-center whitespace-nowrap px-2.5 py-0.5 rounded-full text-[11px] font-bold border <?= badge_classes('info') ?>">
                                     <?= esc($segmentLabels[$pr['target_segment']] ?? $pr['target_segment']) ?>
                                 </span>
                             </td>
-                            <td class="px-4 py-3.5 text-xs text-slate-500">
-                                <?= esc(indo_date($pr['start_date'])) ?> &ndash; <?= esc(indo_date($pr['end_date'])) ?>
+                            <td class="px-4 py-3.5 text-xs text-slate-500 whitespace-nowrap">
+                                <div><?= esc(indo_date($pr['start_date'])) ?></div>
+                                <div class="text-[11px] opacity-80">s/d <?= esc(indo_date($pr['end_date'])) ?></div>
                             </td>
-                            <td class="px-4 py-3.5 text-xs">
+                            <td class="px-4 py-3.5 text-xs whitespace-nowrap">
                                 <strong><?= (int) $pr['used_count'] ?>x</strong>
                                 <div class="text-slate-500"><?= rupiah($pr['total_discount_given']) ?></div>
                             </td>
-                            <td class="px-4 py-3.5">
-                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border <?= badge_classes((int) $pr['is_active'] === 1 ? 'success' : 'secondary') ?>">
+                            <td class="px-4 py-3.5 whitespace-nowrap">
+                                <span class="inline-flex items-center whitespace-nowrap px-2.5 py-0.5 rounded-full text-[11px] font-bold border <?= badge_classes((int) $pr['is_active'] === 1 ? 'success' : 'secondary') ?>">
                                     <?= (int) $pr['is_active'] === 1 ? 'Aktif' : 'Nonaktif' ?>
                                 </span>
                             </td>

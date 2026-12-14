@@ -72,40 +72,40 @@
                             $isImg    = in_array($proofExt, ['jpg', 'jpeg', 'png', 'webp', 'svg'], true);
                         ?>
                             <tr class="hover:bg-ocean-50/70 dark:hover:bg-ocean-800/40">
-                                <td class="px-4 py-3.5"><a href="<?= site_url($baseRoute . '/transaksi/' . $ord['id']) ?>" class="font-extrabold text-aqua-600 dark:text-aqua-400 hover:underline"><?= esc($ord['invoice_code']) ?></a></td>
-                                <td class="px-4 py-3.5 text-xs"><?= esc(indo_date($ord['created_at'], true)) ?></td>
-                                <td class="px-4 py-3.5 text-xs"><?= count($ord['items']) ?> layanan</td>
-                                <td class="px-4 py-3.5 text-xs space-y-1">
-                                    <div>
-                                        <strong><?= esc(payment_method_label($ord['payment_method'])) ?></strong>
-                                        <span class="ml-1 px-2 py-0.5 rounded-full text-[10px] font-bold border <?= badge_classes($pst['badge']) ?>"><?= esc($pst['label']) ?></span>
+                                <td class="px-4 py-3.5 whitespace-nowrap"><a href="<?= site_url($baseRoute . '/transaksi/' . $ord['id']) ?>" class="font-extrabold text-aqua-600 dark:text-aqua-400 hover:underline"><?= esc($ord['invoice_code']) ?></a></td>
+                                <td class="px-4 py-3.5 text-xs whitespace-nowrap"><?= esc(indo_date($ord['created_at'], true)) ?></td>
+                                <td class="px-4 py-3.5 text-xs whitespace-nowrap"><?= count($ord['items']) ?> layanan</td>
+                                <td class="px-4 py-3.5 text-xs">
+                                    <div class="flex flex-col items-start gap-1">
+                                        <strong class="whitespace-nowrap"><?= esc(payment_method_label($ord['payment_method'])) ?></strong>
+                                        <span class="inline-flex items-center whitespace-nowrap px-2 py-0.5 rounded-full text-[10px] font-bold border <?= badge_classes($pst['badge']) ?>"><?= esc($pst['label']) ?></span>
                                     </div>
                                     <?php if ($tb !== null): ?>
-                                        <div class="text-[11px] text-slate-500"><?= esc($tb['name']) ?> (<?= esc($tb['account']) ?>)</div>
+                                        <div class="text-[11px] text-slate-500 whitespace-nowrap mt-1"><?= esc($tb['name']) ?> (<?= esc($tb['account']) ?>)</div>
                                     <?php endif; ?>
                                     <?php if ($proofUrl !== ''): ?>
-                                        <div>
+                                        <div class="mt-1.5">
                                             <?php if ($isImg): ?>
                                                 <button type="button"
                                                         data-lightbox-src="<?= esc($proofUrl) ?>"
                                                         data-lightbox-title="Bukti Pembayaran <?= esc($ord['invoice_code']) ?>"
                                                         data-lightbox-subtitle="<?= esc($customer['name']) ?> • <?= rupiah($ord['total_amount']) ?>"
                                                         data-lightbox-url="<?= site_url($baseRoute . '/transaksi/' . $ord['id']) ?>"
-                                                        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-ocean-50 dark:bg-ocean-800 border border-slate-200 dark:border-ocean-700 hover:border-aqua-500 text-[11px] font-bold">
-                                                    <img src="<?= esc($proofUrl) ?>" alt="SS Bukti" class="w-5 h-5 object-cover rounded">
+                                                        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-ocean-50 dark:bg-ocean-800 border border-slate-200 dark:border-ocean-700 hover:border-aqua-500 text-[11px] font-bold whitespace-nowrap">
+                                                    <img src="<?= esc($proofUrl) ?>" alt="Bukti" class="w-5 h-5 object-cover rounded">
                                                     <span>Lihat Bukti Bayar</span>
                                                 </button>
                                             <?php else: ?>
-                                                <a href="<?= esc($proofUrl) ?>" target="_blank" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-ocean-50 dark:bg-ocean-800 border border-slate-200 text-[11px] font-bold">
+                                                <a href="<?= esc($proofUrl) ?>" target="_blank" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-ocean-50 dark:bg-ocean-800 border border-slate-200 text-[11px] font-bold whitespace-nowrap">
                                                     <i class="bi bi-file-earmark-pdf-fill text-rose-500"></i> Buka Bukti PDF
                                                 </a>
                                             <?php endif; ?>
                                         </div>
                                     <?php endif; ?>
                                 </td>
-                                <td class="px-4 py-3.5 font-extrabold"><?= rupiah($ord['total_amount']) ?></td>
-                                <td class="px-4 py-3.5"><span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold border <?= badge_classes($st['badge']) ?>"><?= esc($st['label']) ?></span></td>
-                                <td class="px-4 py-3.5 text-right"><a href="<?= site_url($baseRoute . '/transaksi/' . $ord['id']) ?>" class="px-3 py-1.5 rounded-xl bg-ocean-100 dark:bg-ocean-800 text-xs font-bold">Kelola</a></td>
+                                <td class="px-4 py-3.5 font-extrabold whitespace-nowrap"><?= rupiah($ord['total_amount']) ?></td>
+                                <td class="px-4 py-3.5 whitespace-nowrap"><span class="inline-flex items-center whitespace-nowrap px-2.5 py-1 rounded-full text-[11px] font-extrabold border <?= badge_classes($st['badge']) ?>"><?= esc($st['label']) ?></span></td>
+                                <td class="px-4 py-3.5 text-right whitespace-nowrap"><a href="<?= site_url($baseRoute . '/transaksi/' . $ord['id']) ?>" class="inline-block px-3 py-1.5 rounded-xl bg-ocean-100 dark:bg-ocean-800 text-xs font-bold"><?= $baseRoute === 'owner' ? 'Detail' : 'Kelola' ?></a></td>
                             </tr>
                         <?php endforeach; ?>
                     <?php endif; ?>

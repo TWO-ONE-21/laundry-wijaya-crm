@@ -11,27 +11,29 @@
         $rating = $ratingsMap[(int) $ord['id']] ?? null;
     ?>
         <tr class="hover:bg-ocean-50/70 dark:hover:bg-ocean-800/50 transition">
-            <td class="px-4 py-3.5">
+            <td class="px-4 py-3.5 whitespace-nowrap">
                 <a href="<?= site_url('user/pesanan/' . $ord['id']) ?>" class="font-extrabold text-aqua-600 dark:text-aqua-400 hover:underline">
                     <?= esc($ord['invoice_code']) ?>
                 </a>
                 <div class="text-[11px] text-slate-500 dark:text-slate-400"><?= esc(indo_date($ord['created_at'], true)) ?></div>
             </td>
-            <td class="px-4 py-3.5 text-xs">
-                <?= count($ord['items']) ?> layanan
+            <td class="px-4 py-3.5 text-xs min-w-[150px]">
+                <div class="font-semibold whitespace-nowrap"><?= count($ord['items']) ?> layanan</div>
                 <?php if (! empty($ord['items'][0]['service_name'])): ?>
                     <div class="text-[11px] text-slate-500 truncate max-w-48"><?= esc($ord['items'][0]['service_name']) ?></div>
                 <?php endif; ?>
             </td>
             <td class="px-4 py-3.5">
-                <div class="text-xs font-bold"><?= esc(payment_method_label($ord['payment_method'])) ?></div>
-                <span class="inline-block mt-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold border <?= badge_classes($pst['badge']) ?>">
-                    <?= esc($pst['label']) ?>
-                </span>
+                <div class="flex flex-col items-start gap-1">
+                    <div class="text-xs font-bold whitespace-nowrap"><?= esc(payment_method_label($ord['payment_method'])) ?></div>
+                    <span class="inline-flex items-center whitespace-nowrap px-2.5 py-0.5 rounded-full text-[11px] font-bold border <?= badge_classes($pst['badge']) ?>">
+                        <?= esc($pst['label']) ?>
+                    </span>
+                </div>
             </td>
-            <td class="px-4 py-3.5 font-extrabold text-sm"><?= rupiah($ord['total_amount']) ?></td>
-            <td class="px-4 py-3.5">
-                <span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-extrabold border <?= badge_classes($st['badge']) ?>">
+            <td class="px-4 py-3.5 font-extrabold text-sm whitespace-nowrap"><?= rupiah($ord['total_amount']) ?></td>
+            <td class="px-4 py-3.5 whitespace-nowrap">
+                <span class="inline-flex items-center whitespace-nowrap px-2.5 py-1 rounded-full text-[11px] font-extrabold border <?= badge_classes($st['badge']) ?>">
                     <?= esc($st['label']) ?>
                 </span>
                 <?php if ($rating): ?>

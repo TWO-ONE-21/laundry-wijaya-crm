@@ -43,8 +43,8 @@ class OwnerController extends BaseController
         $analytics = new RfmAnalyticsModel();
 
         return view('owner/rfm', [
-            'title'       => 'Metode CRM, RFM & Gamifikasi PBL - Owner',
-            'pageTitle'   => 'Metode CRM (RFM) & Leaderboard PBL',
+            'title'       => 'Analisis Pelanggan (RFM) & Loyalitas - Owner',
+            'pageTitle'   => 'Analisis Pelanggan (RFM) & Loyalitas',
             'segmen'      => $segmen,
             'segments'    => RfmAnalyticsModel::SEGMENTS,
             'customers'   => $analytics->getCustomerRfmList($segmen === 'all' ? null : $segmen),
@@ -71,7 +71,7 @@ class OwnerController extends BaseController
 
         return view('shared/customer_detail', [
             'title'     => 'Detail Pelanggan - ' . $customer['name'],
-            'pageTitle' => 'Detail Member, RFM & Bukti Pembayaran',
+            'pageTitle' => 'Detail Pelanggan & Bukti Pembayaran',
             'baseRoute' => 'owner',
             'customer'  => $customer,
             'rfm'       => (new RfmAnalyticsModel())->getCustomerRfmByUserId($id),
@@ -83,7 +83,7 @@ class OwnerController extends BaseController
     {
         return view('shared/abandoned_carts', [
             'title'     => 'Data Keranjang - Owner',
-            'pageTitle' => 'Monitoring Keranjang Belum Checkout',
+            'pageTitle' => 'Keranjang Pelanggan Belum Checkout',
             'baseRoute' => 'owner',
             'carts'     => (new CustomerCartModel())->getActiveCartsWithCustomers(),
         ]);
@@ -192,8 +192,8 @@ class OwnerController extends BaseController
     public function promotions()
     {
         return view('shared/promotions_manage', [
-            'title'         => 'Kampanye & Promo CRM - Owner',
-            'pageTitle'     => 'Kampanye & Promo Tersegmentasi RFM',
+            'title'         => 'Kelola Promo & Voucher - Owner',
+            'pageTitle'     => 'Kelola Promo & Voucher',
             'baseRoute'     => 'owner',
             'promotions'    => (new PromotionModel())->getPromoUsageStats(),
             'segmentLabels' => PromotionModel::SEGMENT_LABELS,

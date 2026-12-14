@@ -49,23 +49,27 @@
             </div>
         </div>
 
-        <!-- 5 Kartu Filter Segmen RFM -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5">
+        <!-- 5 Kartu Filter Segmen RFM + Semua -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
             <a href="<?= site_url('owner/rfm?segmen=all') ?>"
-               class="rounded-xl p-3 border text-xs transition <?= $segmen === 'all' ? 'border-aqua-500 bg-aqua-500/10 ring-1 ring-aqua-500' : 'border-slate-200 dark:border-ocean-700 hover:border-aqua-400' ?>">
-                <div class="font-extrabold">Semua Segmen</div>
-                <div class="text-[11px] text-slate-500 mt-0.5">Skor 3–15</div>
-                <div class="text-[11px] text-aqua-600 dark:text-aqua-400 font-bold mt-1">Tampilkan penuh</div>
+               class="rounded-xl p-3.5 border text-xs transition flex flex-col justify-between <?= $segmen === 'all' ? 'border-aqua-500 bg-aqua-500/10 ring-1 ring-aqua-500' : 'border-slate-200 dark:border-ocean-700 hover:border-aqua-400' ?>">
+                <div>
+                    <div class="font-extrabold text-sm">Semua Segmen</div>
+                    <div class="text-[11px] text-slate-500 mt-0.5">Skor total 3–15</div>
+                </div>
+                <div class="text-[11px] text-aqua-600 dark:text-aqua-400 font-bold mt-2">Tampilkan seluruh member</div>
             </a>
             <?php foreach ($segments as $sKey => $sMeta): ?>
                 <a href="<?= site_url('owner/rfm?segmen=' . $sKey) ?>"
-                   class="rounded-xl p-3 border text-xs transition <?= $segmen === $sKey ? 'border-aqua-500 bg-aqua-500/10 ring-1 ring-aqua-500' : 'border-slate-200 dark:border-ocean-700 hover:border-aqua-400' ?>">
-                    <div class="flex items-center justify-between gap-1">
-                        <span class="font-extrabold truncate"><?= esc($sMeta['label']) ?></span>
-                        <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background: <?= esc($sMeta['color']) ?>"></span>
+                   class="rounded-xl p-3.5 border text-xs transition flex flex-col justify-between <?= $segmen === $sKey ? 'border-aqua-500 bg-aqua-500/10 ring-1 ring-aqua-500' : 'border-slate-200 dark:border-ocean-700 hover:border-aqua-400' ?>">
+                    <div>
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-extrabold text-sm"><?= esc($sMeta['label']) ?></span>
+                            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background: <?= esc($sMeta['color']) ?>"></span>
+                        </div>
+                        <div class="text-[11px] text-slate-500 mt-0.5">Skor <?= esc($sMeta['range']) ?></div>
                     </div>
-                    <div class="text-[11px] text-slate-500 mt-0.5">Skor <?= esc($sMeta['range']) ?></div>
-                    <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-1" title="<?= esc($sMeta['action']) ?>"><?= esc($sMeta['action']) ?></div>
+                    <div class="text-[11px] text-slate-500 dark:text-slate-400 leading-snug mt-2"><?= esc($sMeta['action']) ?></div>
                 </a>
             <?php endforeach; ?>
         </div>

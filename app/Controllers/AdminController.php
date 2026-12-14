@@ -438,7 +438,7 @@ class AdminController extends BaseController
     {
         return view('shared/abandoned_carts', [
             'title'     => 'Data Keranjang - Admin',
-            'pageTitle' => 'Monitoring Keranjang Belum Checkout',
+            'pageTitle' => 'Keranjang Pelanggan Belum Checkout',
             'baseRoute' => 'admin',
             'carts'     => (new CustomerCartModel())->getActiveCartsWithCustomers(),
         ]);
@@ -491,8 +491,8 @@ class AdminController extends BaseController
         $promoModel = new PromotionModel();
 
         return view('shared/promotions_manage', [
-            'title'         => 'Kampanye & Promo - Admin',
-            'pageTitle'     => 'Kelola Kampanye & Voucher Promo',
+            'title'         => 'Kelola Promo & Voucher - Admin',
+            'pageTitle'     => 'Kelola Promo & Voucher',
             'baseRoute'     => 'admin',
             'promotions'    => $promoModel->getPromoUsageStats(),
             'segmentLabels' => PromotionModel::SEGMENT_LABELS,

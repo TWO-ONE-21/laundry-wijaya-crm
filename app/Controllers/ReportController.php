@@ -48,8 +48,8 @@ class ReportController extends BaseController
         $ymKey     = date('Y-m', strtotime($endDate));
 
         return [
-            'title'       => 'Laporan Pendapatan & Retensi CRM - ' . $store['store_name'],
-            'pageTitle'   => 'Laporan Pendapatan & Evaluasi CRM',
+            'title'       => 'Laporan Pendapatan & Loyalitas Pelanggan - ' . $store['store_name'],
+            'pageTitle'   => 'Laporan Pendapatan & Loyalitas Pelanggan',
             'startDate'   => $startDate,
             'endDate'     => $endDate,
             'report'      => $report,
