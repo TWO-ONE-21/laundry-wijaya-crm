@@ -55,8 +55,8 @@
                                 <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold border <?= badge_classes($c['segment_badge']) ?>"><?= esc($c['segment_label']) ?></span>
                                 <div class="text-[11px] font-bold text-slate-500">Skor <?= (int) $c['total_score'] ?>/15 &bull; <?= (int) $c['points'] ?> Poin (<?= esc($c['tier_label']) ?>)</div>
                             </td>
-                            <td class="px-4 py-3.5 text-xs font-bold"><?= (int) $c['frequency'] ?>x</td>
-                            <td class="px-4 py-3.5 font-extrabold"><?= rupiah($c['monetary']) ?></td>
+                            <td class="px-4 py-3.5 text-xs font-bold whitespace-nowrap"><?= (int) $c['frequency'] ?>x</td>
+                            <td class="px-4 py-3.5 font-extrabold whitespace-nowrap"><?= rupiah($c['monetary']) ?></td>
                             <td class="px-4 py-3.5 text-right whitespace-nowrap">
                                 <div class="inline-flex items-center gap-1.5">
                                     <a href="<?= site_url('admin/pelanggan/' . $c['id']) ?>" class="px-3 py-1.5 rounded-lg bg-ocean-100 dark:bg-ocean-800 text-xs font-bold">Bukti &amp; Detail</a>

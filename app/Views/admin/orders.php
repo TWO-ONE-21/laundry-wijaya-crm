@@ -72,13 +72,13 @@
             <table class="w-full text-left border-collapse text-sm">
                 <thead class="bg-ocean-50 dark:bg-ocean-800/80 text-xs font-extrabold uppercase text-slate-500">
                     <tr>
-                        <th class="px-4 py-3">Faktur &amp; Tanggal</th>
-                        <th class="px-4 py-3">Pelanggan</th>
-                        <th class="px-4 py-3">Layanan</th>
-                        <th class="px-4 py-3">Pembayaran &amp; Bukti</th>
-                        <th class="px-4 py-3">Total</th>
-                        <th class="px-4 py-3">Status Cucian</th>
-                        <th class="px-4 py-3 text-right">Aksi</th>
+                        <th class="px-3 py-3">Faktur &amp; Tanggal</th>
+                        <th class="px-3 py-3">Pelanggan</th>
+                        <th class="px-3 py-3">Layanan</th>
+                        <th class="px-3 py-3">Pembayaran &amp; Bukti</th>
+                        <th class="px-3 py-3">Total</th>
+                        <th class="px-3 py-3">Status Cucian</th>
+                        <th class="px-3 py-3 text-right">Aksi</th>
                     </tr>
                 </thead>
                 <tbody id="admin-orders-tbody" class="divide-y divide-slate-100 dark:divide-ocean-800">

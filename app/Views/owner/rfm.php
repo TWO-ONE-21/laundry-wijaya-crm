@@ -122,7 +122,7 @@
                                     <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold border <?= badge_classes($c['segment_badge']) ?>"><?= esc($c['segment_label']) ?></span>
                                     <div class="text-[11px] text-slate-500 dark:text-slate-400 max-w-xs"><?= esc($c['segment_action']) ?></div>
                                 </td>
-                                <td class="px-4 py-3.5 font-extrabold"><?= rupiah($c['monetary']) ?></td>
+                                <td class="px-4 py-3.5 font-extrabold whitespace-nowrap"><?= rupiah($c['monetary']) ?></td>
                                 <td class="px-4 py-3.5 text-right whitespace-nowrap">
                                     <div class="inline-flex items-center gap-1.5">
                                         <?php if (! empty($c['phone'])): ?>
