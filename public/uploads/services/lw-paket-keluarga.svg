@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#081C2E"/>
+      <stop offset="100%" stop-color="#0E3B4E"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="420" fill="url(#bg)"/>
+  <circle cx="710" cy="65" r="145" fill="#34D399" fill-opacity="0.10"/>
+  <circle cx="95" cy="365" r="120" fill="#34D399" fill-opacity="0.07"/>
+  <rect x="44" y="96" width="202" height="258" rx="28" fill="#FFFFFF" fill-opacity="0.05" stroke="#34D399" stroke-opacity="0.35" stroke-width="2"/>
+  <rect x="88" y="185" width="114" height="86" rx="18" fill="#34D399" fill-opacity="0.18" stroke="#34D399" stroke-width="4"/><path d="M116 185v-18a29 29 0 0 1 58 0v18" fill="none" stroke="#34D399" stroke-width="4"/><line x1="88" y1="222" x2="202" y2="222" stroke="#34D399" stroke-width="3.5"/>
+  <rect x="282" y="106" width="188" height="36" rx="18" fill="#10B981"/>
+  <text x="376" y="130" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="800" fill="#06131F">PAKET HEMAT</text>
+  <text x="282" y="206" font-family="Arial, sans-serif" font-size="38" font-weight="800" fill="#FFFFFF">Paket Keluarga 10 Kg</text>
+  <text x="282" y="252" font-family="Arial, sans-serif" font-size="20" font-weight="600" fill="#A7F3D0">Rp 6.200/kg + Bonus Alkalite Anti Noda</text>
+  <line x1="282" y1="292" x2="740" y2="292" stroke="#FFFFFF" stroke-opacity="0.15" stroke-width="2"/>
+  <text x="282" y="330" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#94A3B8">LAUNDRY WIJAYA • 1 MESIN 1 PELANGGAN</text>
+</svg>
