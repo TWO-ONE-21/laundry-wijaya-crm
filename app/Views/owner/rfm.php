@@ -19,33 +19,44 @@
         </div>
 
         <!-- Ambang Aktif Saat Ini -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-            <div class="rounded-xl p-3 bg-ocean-50 dark:bg-ocean-800/70 border border-slate-200/70 dark:border-ocean-700">
-                <div class="font-extrabold text-aqua-600 dark:text-aqua-400 mb-1">R — Recency (Hari Terakhir Cuci)</div>
-                <div class="text-slate-600 dark:text-slate-300">
-                    Skor 5: &le;<?= (int) ($rfmConfig['recency']['s5'] ?? 7) ?>h &bull;
-                    Skor 4: &le;<?= (int) ($rfmConfig['recency']['s4'] ?? 14) ?>h &bull;
-                    Skor 3: &le;<?= (int) ($rfmConfig['recency']['s3'] ?? 30) ?>h &bull;
-                    Skor 2: &le;<?= (int) ($rfmConfig['recency']['s2'] ?? 60) ?>h
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs">
+            <div class="rounded-xl p-4 bg-ocean-50 dark:bg-ocean-800/70 border border-slate-200/70 dark:border-ocean-700 space-y-2.5">
+                <div class="font-extrabold text-aqua-600 dark:text-aqua-400">R &mdash; Recency (Terakhir Cuci)</div>
+                <div class="space-y-1.5 text-slate-700 dark:text-slate-200">
+                    <?php foreach ([5, 4, 3, 2] as $sc): ?>
+                        <div class="flex items-center justify-between gap-2 py-1 px-2.5 rounded-lg bg-white/80 dark:bg-ocean-900/70 border border-slate-200/60 dark:border-ocean-700/70">
+                            <span class="font-bold text-slate-500 dark:text-slate-400 whitespace-nowrap">Skor <?= $sc ?></span>
+                            <strong class="whitespace-nowrap">&le; <?= (int) ($rfmConfig['recency']['s' . $sc] ?? 7) ?> hari</strong>
+                        </div>
+                    <?php endforeach; ?>
                 </div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400">Skor 1: &gt; <?= (int) ($rfmConfig['recency']['s2'] ?? 60) ?> hari</div>
             </div>
-            <div class="rounded-xl p-3 bg-ocean-50 dark:bg-ocean-800/70 border border-slate-200/70 dark:border-ocean-700">
-                <div class="font-extrabold text-mint-600 dark:text-mint-400 mb-1">F — Frequency (Jumlah Transaksi)</div>
-                <div class="text-slate-600 dark:text-slate-300">
-                    Skor 5: &ge;<?= (int) ($rfmConfig['frequency']['s5'] ?? 10) ?>x &bull;
-                    Skor 4: &ge;<?= (int) ($rfmConfig['frequency']['s4'] ?? 6) ?>x &bull;
-                    Skor 3: &ge;<?= (int) ($rfmConfig['frequency']['s3'] ?? 4) ?>x &bull;
-                    Skor 2: &ge;<?= (int) ($rfmConfig['frequency']['s2'] ?? 2) ?>x
+
+            <div class="rounded-xl p-4 bg-ocean-50 dark:bg-ocean-800/70 border border-slate-200/70 dark:border-ocean-700 space-y-2.5">
+                <div class="font-extrabold text-mint-600 dark:text-mint-400">F &mdash; Frequency (Jumlah Order)</div>
+                <div class="space-y-1.5 text-slate-700 dark:text-slate-200">
+                    <?php foreach ([5, 4, 3, 2] as $sc): ?>
+                        <div class="flex items-center justify-between gap-2 py-1 px-2.5 rounded-lg bg-white/80 dark:bg-ocean-900/70 border border-slate-200/60 dark:border-ocean-700/70">
+                            <span class="font-bold text-slate-500 dark:text-slate-400 whitespace-nowrap">Skor <?= $sc ?></span>
+                            <strong class="whitespace-nowrap">&ge; <?= (int) ($rfmConfig['frequency']['s' . $sc] ?? 2) ?>x selesai</strong>
+                        </div>
+                    <?php endforeach; ?>
                 </div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400">Skor 1: &lt; <?= (int) ($rfmConfig['frequency']['s2'] ?? 2) ?>x transaksi</div>
             </div>
-            <div class="rounded-xl p-3 bg-ocean-50 dark:bg-ocean-800/70 border border-slate-200/70 dark:border-ocean-700">
-                <div class="font-extrabold text-emerald-600 dark:text-emerald-400 mb-1">M — Monetary (Total Belanja Selesai)</div>
-                <div class="text-slate-600 dark:text-slate-300">
-                    Skor 5: &ge;<?= rupiah($rfmConfig['monetary']['s5'] ?? 300000) ?> &bull;
-                    Skor 4: &ge;<?= rupiah($rfmConfig['monetary']['s4'] ?? 180000) ?> &bull;
-                    Skor 3: &ge;<?= rupiah($rfmConfig['monetary']['s3'] ?? 90000) ?> &bull;
-                    Skor 2: &ge;<?= rupiah($rfmConfig['monetary']['s2'] ?? 40000) ?>
+
+            <div class="rounded-xl p-4 bg-ocean-50 dark:bg-ocean-800/70 border border-slate-200/70 dark:border-ocean-700 space-y-2.5">
+                <div class="font-extrabold text-emerald-600 dark:text-emerald-400">M &mdash; Monetary (Total Belanja)</div>
+                <div class="space-y-1.5 text-slate-700 dark:text-slate-200">
+                    <?php foreach ([5, 4, 3, 2] as $sc): ?>
+                        <div class="flex items-center justify-between gap-2 py-1 px-2.5 rounded-lg bg-white/80 dark:bg-ocean-900/70 border border-slate-200/60 dark:border-ocean-700/70">
+                            <span class="font-bold text-slate-500 dark:text-slate-400 whitespace-nowrap">Skor <?= $sc ?></span>
+                            <strong class="whitespace-nowrap">&ge; <?= rupiah($rfmConfig['monetary']['s' . $sc] ?? 30000) ?></strong>
+                        </div>
+                    <?php endforeach; ?>
                 </div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400">Skor 1: &lt; <?= rupiah($rfmConfig['monetary']['s2'] ?? 30000) ?></div>
             </div>
         </div>
 
